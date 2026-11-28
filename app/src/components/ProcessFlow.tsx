@@ -48,7 +48,10 @@ export default function ProcessFlow({ stages, caption, className = '' }: Props) 
         {stages.map((stage, i) => (
           <motion.li
             key={`${stage.label.en}-${i}`}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
+            // opacity starts at 1: IntersectionObserver is not reliable in all
+            // embedded/throttled contexts, and a stage that never reveals is
+            // worse than one that never animates.
+            initial={reduce ? false : { opacity: 1, y: 10 }}
             whileInView={reduce ? undefined : { opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.05 }}

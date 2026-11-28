@@ -49,7 +49,7 @@ export default function DataCenterPage() {
                 {industrialChemicals.filter((chemical) => !chemical.id.startsWith('placeholder')).map((chemical, i) => (
                   <motion.tr
                     key={chemical.id}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1}}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.3, delay: (i % 12) * 0.02 }}
@@ -97,7 +97,7 @@ export default function DataCenterPage() {
                 {treatmentPrograms.map((program, i) => (
                   <motion.tr
                     key={program.id}
-                    initial={{ opacity: 0 }}
+                    initial={{ opacity: 1}}
                     whileInView={{ opacity: 1 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.3, delay: (i % 12) * 0.02 }}
@@ -125,7 +125,7 @@ export default function DataCenterPage() {
               {labCapabilities.map((capability, i) => (
                 <motion.li
                   key={i}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.3, delay: (i % 8) * 0.04 }}
@@ -150,7 +150,7 @@ export default function DataCenterPage() {
               {customers.filter((customer) => customer.public).map((customer, i) => (
                 <motion.li
                   key={customer.name}
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 1, y: 10 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.3, delay: (i % 8) * 0.04 }}

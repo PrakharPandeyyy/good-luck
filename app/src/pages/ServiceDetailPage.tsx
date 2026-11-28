@@ -253,7 +253,7 @@ export default function ServiceDetailPage() {
                 ).map((row, i) => (
                   <motion.tr
                     key={`${row.label}-${i}`}
-                    initial={{ opacity: 0, x: -8 }}
+                    initial={{ opacity: 1, x: -8 }}
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true, margin: '-40px' }}
                     transition={{ duration: 0.3, delay: i * 0.05 }}
@@ -293,7 +293,7 @@ export default function ServiceDetailPage() {
               {related.map((r, i) => (
                 <motion.div
                   key={r.slug}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 1, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.35, delay: i * 0.05 }}

@@ -102,7 +102,7 @@ export default function HomePage() {
               return (
                 <motion.article
                   key={category}
-                  initial={{ opacity: 0, y: 14 }}
+                  initial={{ opacity: 1, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: '-40px' }}
                   transition={{ duration: 0.4, delay: index * 0.04 }}
@@ -221,7 +221,7 @@ export default function HomePage() {
             {WHY_US.map(({ Icon, body }, index) => (
               <motion.li
                 key={index}
-                initial={{ opacity: 0, y: 14 }}
+                initial={{ opacity: 1, y: 14 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-40px' }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
@@ -405,7 +405,7 @@ export default function HomePage() {
             {publicCustomers.slice(0, 9).map((customer, index) => (
               <motion.article
                 key={customer.name}
-                initial={{ opacity: 0, y: 10 }}
+                initial={{ opacity: 1, y: 10 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}

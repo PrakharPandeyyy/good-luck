@@ -65,7 +65,7 @@ export default function IndustriesPage() {
             return (
             <motion.div
               key={i}
-              initial={{ opacity: 0, y: 14 }}
+              initial={{ opacity: 1, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
               transition={{ duration: 0.4 }}
@@ -84,7 +84,7 @@ export default function IndustriesPage() {
                   {items.map((c, j) => (
                     <motion.li
                       key={c.name}
-                      initial={{ opacity: 0, y: 10 }}
+                      initial={{ opacity: 1, y: 10 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ duration: 0.3, delay: j * 0.03 }}

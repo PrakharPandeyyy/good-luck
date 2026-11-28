@@ -205,7 +205,7 @@ export default function ContactPage() {
 function Card({ icon, title, children, index = 0 }: { icon: React.ReactNode; title: string; children: React.ReactNode; index?: number }) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: -14 }}
+      initial={{ opacity: 1, x: -14 }}
       whileInView={{ opacity: 1, x: 0 }}
       viewport={{ once: true, margin: '-40px' }}
       transition={{ duration: 0.4, delay: index * 0.06 }}

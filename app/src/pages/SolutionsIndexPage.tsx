@@ -49,7 +49,7 @@ export default function SolutionsIndexPage() {
                   {items.slice(0, 6).map((s, i) => (
                     <motion.div
                       key={s.slug}
-                      initial={{ opacity: 0, y: 14 }}
+                      initial={{ opacity: 1, y: 14 }}
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true, margin: '-40px' }}
                       transition={{ duration: 0.35, delay: i * 0.04 }}
