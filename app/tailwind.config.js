@@ -26,11 +26,12 @@ export default {
         hairline: { DEFAULT: '#D8E2EE', strong: '#B9C9DD' },
         // ink.subtle darkened from #6E8099 (3.78:1 — failed WCAG AA) to 4.86:1 on canvas.
         ink: { DEFAULT: '#0B2545', muted: '#43597A', subtle: '#5F6E84' },
+        // Sampled from Good Luck's own collateral + logo mark, not invented.
         primary: {
-          DEFAULT: '#1E5BBF',
-          deep: '#17499A',
-          press: '#113A7D',
-          soft: '#4C86DD',
+          DEFAULT: '#0060C0',
+          deep: '#003C9C',
+          press: '#002E7A',
+          soft: '#3D84DC',
           // Text-on-dark-surface blue. `soft` only reaches 3.91:1 on brand-dark;
           // this hits 6.32:1. Use on navy/footer sections, never on light.
           'on-dark': '#7FB0EA',

@@ -308,7 +308,7 @@ export default function ServiceDetailPage() {
 
       {/* Bottom CTA */}
       <section className="bg-brand-dark relative overflow-hidden">
-        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 30% 20%, rgba(30,91,191,0.3), transparent 55%), radial-gradient(circle at 70% 80%, rgba(76,134,221,0.22), transparent 55%)' }} />
+        <div className="absolute inset-0 opacity-30" style={{ backgroundImage: 'radial-gradient(circle at 30% 20%, rgba(0,96,192,0.3), transparent 55%), radial-gradient(circle at 70% 80%, rgba(61,132,220,0.22), transparent 55%)' }} />
         <div className="container-mx relative section-y text-center">
           <h2 className="mx-auto max-w-2xl text-display-md text-balance text-white sm:text-display-lg">
             {locale === 'th' ? 'พร้อมเริ่มโครงการของคุณ?' : 'Ready to discuss this product?'}

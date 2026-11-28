@@ -8,7 +8,7 @@ const PILLAR_ICONS = [TrendingUp, Award, Headphones, Rocket] as const
 const GLANCE_ITEMS = [
   { en: 'Single-source provider — chemicals + plants + services', th: 'ผู้ให้บริการครบวงจร — สารเคมี โรงงาน และบริการ' },
   { en: 'In-house Bangkok lab — on-site QC + technical advice', th: 'ห้องปฏิบัติการในกรุงเทพฯ — ควบคุมคุณภาพหน้างานและให้คำปรึกษาทางเทคนิค' },
-  { en: 'NSF & Organic Certified product lines', th: 'ผลิตภัณฑ์ที่ผ่านการรับรอง NSF และ Organic' },
+  { en: 'NSF- and Organic-acceptable product lines for regulated customers', th: 'กลุ่มผลิตภัณฑ์ที่สอดคล้องกับข้อกำหนด NSF และ Organic สำหรับลูกค้าที่อยู่ภายใต้ระเบียบดังกล่าว' },
   { en: 'Custom solutions from raw-water surveys', th: 'โซลูชันเฉพาะจากการสำรวจน้ำดิบ' },
   { en: '15+ years of expert troubleshooting', th: 'ประสบการณ์แก้ปัญหากว่า 15 ปี' },
   { en: 'Long-term partnership model', th: 'รูปแบบความร่วมมือระยะยาว' },

@@ -20,6 +20,26 @@ export type Category =
 export interface Bilingual { en: string; th: string }
 export interface Spec { label: Bilingual; value: string }
 
+/**
+ * Measured outcomes achieved by a technology partner at THEIR installations.
+ *
+ * Kept deliberately separate from `applications` so the UI can never present
+ * someone else's reference sites as Good Luck's own work. Any component that
+ * renders `cases` must also render `note` (or equivalent attribution).
+ */
+export interface ReferenceResults {
+  partner: string
+  partnerCountry: Bilingual
+  note: Bilingual
+  cases: {
+    customer: string
+    /** Baseline drive train that was replaced. */
+    drive: 'gearbox' | 'belt' | 'direct'
+    /** Measured power saving, percent, as stated in the partner's documentation. */
+    savingsPct: number
+  }[]
+}
+
 export interface Solution {
   slug: string
   title: Bilingual
@@ -32,6 +52,8 @@ export interface Solution {
   benefits: Bilingual[]
   specs?: Spec[]
   applications: Bilingual[]
+  /** Third-party reference installations — must be rendered with attribution. */
+  referenceResults?: ReferenceResults
   legacyPath?: string
   /** Fields where data is missing or where the legacy PHP page is placeholder text */
   contentGaps?: string[]
@@ -71,7 +93,6 @@ export const solutions: Solution[] = [
       { en: 'Prevents scale, corrosion, and carryover', th: 'ป้องกันตะกรัน การกัดกร่อน และการฟุ้งกระจาย' },
       { en: 'Reduces blowdown rate and fuel consumption', th: 'ลดอัตราการระบายน้ำทิ้งและการใช้เชื้อเพลิง' },
       { en: 'Extends boiler life and protects turbines', th: 'ยืดอายุหม้อไอน้ำและปกป้องกังหัน' },
-      { en: 'NSF & Organic Certified lines available', th: 'มีผลิตภัณฑ์ที่ผ่านการรับรอง NSF และ Organic' },
     ],
     applications: [
       { en: 'Industrial steam boilers', th: 'หม้อไอน้ำอุตสาหกรรม' },
@@ -118,8 +139,8 @@ export const solutions: Solution[] = [
       th: 'ควบคุมตะกรัน การอุดตัน และจุลินทรีย์สำหรับเมมเบรน RO และ NF',
     },
     description: {
-      en: 'RO-specific antiscalants, dechlorination, microbiological control, coagulation / flocculation aids and NSF-certified membrane cleaning programs. Backed by our in-house membrane autopsy capability.',
-      th: 'สารป้องกันตะกรันเฉพาะ RO การกำจัดคลอรีน การควบคุมจุลินทรีย์ สารช่วยตกตะกอน/กระจายตัว และโปรแกรมทำความสะอาดเมมเบรนที่ผ่านการรับรองจาก NSF พร้อมบริการชันสูตรเมมเบรนในห้องปฏิบัติการ',
+      en: 'RO-specific antiscalants, dechlorination, microbiological control, coagulation / flocculation aids and membrane cleaning programs. We maintain NSF- and Organic-acceptable product lines for customers who fall under those regulations, and back every program with in-house membrane autopsy.',
+      th: 'สารป้องกันตะกรันเฉพาะ RO การกำจัดคลอรีน การควบคุมจุลินทรีย์ สารช่วยตกตะกอน/กระจายตัว และโปรแกรมทำความสะอาดเมมเบรน เรามีกลุ่มผลิตภัณฑ์ที่สอดคล้องกับข้อกำหนด NSF และ Organic สำหรับลูกค้าที่อยู่ภายใต้ระเบียบดังกล่าว พร้อมบริการชันสูตรเมมเบรนในห้องปฏิบัติการของเรา',
     },
     benefits: [
       { en: 'Extends membrane life between cleanings', th: 'ยืดอายุเมมเบรนระหว่างการทำความสะอาด' },
@@ -202,7 +223,7 @@ export const solutions: Solution[] = [
       th: 'โรงงานรีเวิร์สออสโมซิส — ติดตั้งบนสกัด คอนเทนเนอร์ หรือสร้างเต็มรูปแบบ',
     },
     description: {
-      en: 'Reverse-osmosis plants designed to your feed-water analysis and recovery target. From 1 m³/h lab units to multi-stage industrial trains. Five-stage purification: sediment → GAC → block carbon → RO membrane → polishing carbon.',
+      en: 'Reverse-osmosis plants designed to your feed-water analysis and recovery target. Five-stage purification: sediment → GAC → block carbon → RO membrane → polishing carbon.',
       th: 'โรงงาน RO ออกแบบตามการวิเคราะห์น้ำป้อนและเป้าการนำน้ำกลับมาใช้ ตั้งแต่ 1 ลบ.ม./ชม. จนถึงระบบอุตสาหกรรมหลายขั้นตอน กระบวนการ 5 ขั้น: กรองตะกอน → GAC → คาร์บอนอัดแท่ง → เมมเบรน RO → คาร์บอนขัดเงา',
     },
     benefits: [
@@ -229,8 +250,8 @@ export const solutions: Solution[] = [
       th: 'โรงงาน DM แบบสองเบดและมิกซ์เบดสำหรับน้ำบริสุทธิ์สูง',
     },
     description: {
-      en: 'Demineralisation trains combining cation, anion and mixed-bed polishing — for high-purity process water and boiler-feed. Two-bed DM reduces TDS to 2–5 ppm; mixed-bed polisher achieves < 1 µS/cm conductivity.',
-      th: 'ระบบดีมิเนอรัลไลเซชันที่รวมแคทไอออน แอนไอออน และมิกซ์เบดขัดเงา — สำหรับน้ำกระบวนการบริสุทธิ์สูงและน้ำป้อนหม้อไอน้ำ Two-bed DM ลด TDS ได้ถึง 2–5 ppm ส่วนมิกซ์เบดขัดเงาได้ค่าการนำไฟฟ้า < 1 µS/cm',
+      en: 'Demineralisation trains combining cation, anion and mixed-bed polishing — for high-purity process water and boiler-feed. Two-bed DM reduces TDS to 2–5 ppm; a mixed-bed unit is used in series as a polisher.',
+      th: 'ระบบดีมิเนอรัลไลเซชันที่รวมแคทไอออน แอนไอออน และมิกซ์เบดขัดเงา — สำหรับน้ำกระบวนการบริสุทธิ์สูงและน้ำป้อนหม้อไอน้ำ Two-bed DM ลด TDS ได้ถึง 2–5 ppm และใช้มิกซ์เบดต่ออนุกรมเป็นชุดขัดเงา',
     },
     benefits: [
       { en: 'High-purity output', th: 'น้ำออกบริสุทธิ์สูง' },
@@ -246,7 +267,6 @@ export const solutions: Solution[] = [
     ],
     specs: [
       { label: { en: 'Capacity', th: 'กำลังการผลิต' }, value: '500 LPH – 100 m³/hr' },
-      { label: { en: 'Construction', th: 'วัสดุ' }, value: 'FRP / MS rubber-lined / SS-316L quartz-lined' },
       { label: { en: 'Design', th: 'การออกแบบ' }, value: 'Counter-current' },
     ],
     legacyPath: 'demineralization-plant.php',
@@ -257,7 +277,7 @@ export const solutions: Solution[] = [
     category: 'plants', icon: 'Layers', hero: 'https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75',
     gallery: ['https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75'],
     tagline: {
-      en: 'Industrial water softeners — twin, triple, and continuous designs.',
+      en: 'Industrial water softeners with compact down-flow design.',
       th: 'เครื่องทำน้ำอ่อนอุตสาหกรรม — แบบคู่ สาม และต่อเนื่อง',
     },
     description: {
@@ -266,7 +286,6 @@ export const solutions: Solution[] = [
     },
     benefits: [
       { en: 'Continuous soft water on demand', th: 'น้ำอ่อนต่อเนื่องตามต้องการ' },
-      { en: 'Brine-reclaim options', th: 'มีตัวเลือกนำน้ำเกลือกลับมาใช้' },
       { en: 'Auto-resin top-up from our service team', th: 'เติมเรซินอัตโนมัติโดยทีมบริการของเรา' },
       { en: 'Sized to your peak flow', th: 'ขนาดตามอัตราการไหลสูงสุดของคุณ' },
     ],
@@ -376,8 +395,8 @@ export const solutions: Solution[] = [
       th: 'โรงบำบัดน้ำเสียในคอนเทนเนอร์และแบบสร้างเต็มสำหรับน้ำเสียชุมชนและอุตสาหกรรม',
     },
     description: {
-      en: 'Sewage treatment plants using MBBR / SBR / MBR technologies. Available as turnkey or containerised plug-and-play.',
-      th: 'โรงบำบัดน้ำเสียใช้เทคโนโลยี MBBR / SBR / MBR จัดส่งแบบครบวงจรและคอนเทนเนอร์เสียบและใช้ได้ทันที',
+      en: 'Fully integrated, prefabricated sewage treatment plants. Available as turnkey or containerised plug-and-play.',
+      th: 'โรงบำบัดน้ำเสียแบบสำเร็จรูปครบชุด จัดส่งแบบครบวงจรหรือแบบคอนเทนเนอร์พร้อมใช้งาน',
     },
     benefits: [
       { en: 'Plug-and-play container', th: 'คอนเทนเนอร์เสียบและใช้ได้ทันที' },
@@ -467,7 +486,6 @@ export const solutions: Solution[] = [
       { en: 'Self-cleaning on dP', th: 'ทำความสะอาดตัวเองตาม dP' },
       { en: 'No manual intervention', th: 'ไม่ต้องดูแลด้วยมือ' },
       { en: 'Lower maintenance cost', th: 'ค่าบำรุงรักษาต่ำ' },
-      { en: 'Sized 50 to 5,000 m³/h', th: 'ขนาด 50 ถึง 5,000 ลบ.ม./ชม.' },
     ],
     applications: [
       { en: 'Sea-water desalination', th: 'การแยกเกลือออกจากน้ำทะเล' },
@@ -524,7 +542,7 @@ export const solutions: Solution[] = [
     },
     benefits: [
       { en: 'Lowers TSS in cooling loop', th: 'ลด TSS ในวงจรทำความเย็น' },
-      { en: 'Reduces fouling and biocide demand', th: 'ลดการอุดตันและความต้องการสารฆ่าเชื้อ' },
+      { en: 'Reduces suspended solids and fouling', th: 'ลดของแข็งแขวนลอยและการอุดตัน' },
       { en: 'Extends tower efficiency', th: 'ยืดประสิทธิภาพของหอทำความเย็น' },
       { en: 'Lower total water consumption', th: 'ลดการใช้น้ำรวม' },
     ],
@@ -589,7 +607,6 @@ export const solutions: Solution[] = [
     ],
     applications: [
       { en: 'Aeration basins', th: 'บ่อเติมอากาศ' },
-      { en: 'MBBR', th: 'ระบบ MBBR' },
       { en: 'SBR', th: 'ระบบ SBR' },
       { en: 'Lagoons', th: 'ลากูน' },
     ],
@@ -674,7 +691,6 @@ export const solutions: Solution[] = [
       { en: 'High-solids dewatering', th: 'ลดความชื้นของแข็งสูง' },
       { en: 'Continuous duty', th: 'ทำงานต่อเนื่อง' },
       { en: 'Adjustable bowl speed', th: 'ปรับความเร็วโบวล์ได้' },
-      { en: 'Hard-faced scroll', th: 'สกรูเคลือบแข็ง' },
     ],
     applications: [
       { en: 'Sludge dewatering', th: 'การลดความชื้นสลัดจ์' },
@@ -701,8 +717,8 @@ export const solutions: Solution[] = [
       th: 'เครื่องอัดสกรู — ลดความชื้นสลัดจ์ด้วยพลังงานต่ำ',
     },
     description: {
-      en: 'Dewaters via force-water homo-direction, thin-layer dewatering and progressive screw extrusion. Self-cleaning filter mesh formed by fixed rings, moving rings and central spiral. 304SS construction.',
-      th: 'ลดความชื้นด้วยหลักการทิศทางเดียวกันของแรง-น้ำ การลดความชื้นแบบชั้นบาง และการอัดสกรูแบบต่อเนื่อง ตาข่ายกรองทำความสะอาดตัวเองด้วยวงแหวนคงที่ วงแหวนเคลื่อนที่ และสกรูตรงกลาง วัสดุ 304SS',
+      en: 'Dewaters via force-water homo-direction, thin-layer dewatering and progressive screw extrusion. Self-cleaning filter mesh formed by fixed rings, moving rings and central spiral.',
+      th: 'ลดความชื้นด้วยหลักการทิศทางเดียวกันของแรง-น้ำ การลดความชื้นแบบชั้นบาง และการอัดสกรูแบบต่อเนื่อง ตาข่ายกรองทำความสะอาดตัวเองด้วยวงแหวนคงที่ วงแหวนเคลื่อนที่ และสกรูตรงกลาง',
     },
     benefits: [
       { en: 'Clog-free self-cleaning', th: 'ทำความสะอาดตัวเอง ไม่อุดตัน' },
@@ -813,8 +829,8 @@ export const solutions: Solution[] = [
       th: 'หุ่นยนต์กำจัดสลัดจ์น้ำมันจากลากูน — ไม่ต้องระบาย ไม่ต้องหยุดเครื่อง',
     },
     description: {
-      en: 'Robotic systems remove oily sludge from refinery / oil-field lagoons and pits. Mobile physico-chemical treatment recovers oil (BS&W < 1 %), water (oil < 1,000 ppm) and dry cake (oil < 10 %).',
-      th: 'ระบบหุ่นยนต์กำจัดสลัดจ์น้ำมันจากลากูนและบ่อของโรงกลั่นและแท่นขุดเจาะน้ำมัน ระบบบำบัดทางกายภาพ-เคมีเคลื่อนที่นำน้ำมันกลับคืน (BS&W < 1%) น้ำ (น้ำมัน < 1,000 ppm) และเค้กแห้ง (น้ำมัน < 10%)',
+      en: 'Robotic systems remove oily sludge from refinery / oil-field lagoons and pits. Mobile physico-chemical treatment recovers oil, recycles water back to source, and produces dry cake for disposal or co-processing.',
+      th: 'ระบบหุ่นยนต์กำจัดสลัดจ์น้ำมันจากลากูนและบ่อของโรงกลั่นและแท่นขุดเจาะน้ำมัน ระบบบำบัดทางกายภาพ-เคมีเคลื่อนที่นำน้ำมันกลับคืน หมุนเวียนน้ำกลับสู่แหล่งเดิม และผลิตเค้กแห้งสำหรับกำจัดหรือนำไปเผาร่วม',
     },
     benefits: [
       { en: 'No lagoon draining', th: 'ไม่ต้องระบายลากูน' },
@@ -872,9 +888,8 @@ export const solutions: Solution[] = [
     },
     benefits: [
       { en: 'Tower stays online', th: 'หอยังทำงานต่อ' },
-      { en: 'Removes biofilm & mineral sludge', th: 'กำจัดไบโอฟิล์มและตะกรันแร่' },
+      { en: 'Removes settled silt, mud and scale', th: 'กำจัดตะกอน โคลน และตะกรันที่สะสม' },
       { en: 'Recovers water for reuse', th: 'นำน้ำกลับมาใช้' },
-      { en: 'Lower biocide demand', th: 'ลดความต้องการสารฆ่าเชื้อ' },
     ],
     applications: [
       { en: 'Power plants', th: 'โรงไฟฟ้า' },
@@ -925,7 +940,6 @@ export const solutions: Solution[] = [
     },
     benefits: [
       { en: 'No plant shutdown', th: 'ไม่ต้องหยุดโรงไฟฟ้า' },
-      { en: 'Sustains condenser vacuum', th: 'รักษาสุญญากาศของคอนเดนเซอร์' },
       { en: 'Maintains circulating-water flow', th: 'รักษาอัตราการไหลของน้ำหล่อเย็น' },
       { en: 'Robust remote operation', th: 'การควบคุมระยะไกลที่ทนทาน' },
     ],
@@ -944,7 +958,7 @@ export const solutions: Solution[] = [
     gallery: ['https://images.unsplash.com/photo-1774861630878-4475bd0b5799?auto=format&fit=crop&w=1200&q=75'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
-      en: 'Robotic crude-oil tank cleaning — recover 95 % of sediments, cut shutdown from months to weeks.',
+      en: 'Robotic crude-oil tank cleaning — recover 95 % of sediments with substantially shorter shutdown time.',
       th: 'หุ่นยนต์ทำความสะอาดถังน้ำมันดิบ — นำตะกอนกลับมาใช้ 95% ลดเวลาหยุดเครื่องจากหลายเดือนเหลือไม่กี่สัปดาห์',
     },
     description: {
@@ -998,13 +1012,37 @@ export const solutions: Solution[] = [
       { label: { en: 'Mounting', th: 'การติดตั้ง' }, value: 'Flange or foot mounted' },
     ],
     applications: [
-      { en: 'Nestlé Sanand — gearbox conversion, 60% power savings', th: 'เนสท์เล่ สานันท์ — แปลงระบบเกียร์ ประหยัด 60%' },
-      { en: 'CEAT Tyres Nagpur — gearbox conversion, 70% power savings', th: 'CEAT ไทร์ นาคปุระ — แปลงระบบเกียร์ ประหยัด 70%' },
-      { en: 'Borosil Jhagadia — gearbox conversion, 70.81% power savings', th: 'โบโรซิล จากาเดีย — แปลงระบบเกียร์ ประหยัด 70.81%' },
-      { en: 'HUL Haridwar — belt-drive conversion, 63% power savings', th: 'HUL หริทวาร์ — แปลงระบบสายพาน ประหยัด 63%' },
-      { en: 'ITC Haridwar — belt-drive conversion, 60.26% power savings', th: 'ITC หริทวาร์ — แปลงระบบสายพาน ประหยัด 60.26%' },
-      { en: 'Hester Lifesciences, Oneiro Lifesciences, Tatva Chintan Pharma, Zydus — direct-drive AC-to-PM conversions, 56–73% power savings', th: 'Hester Lifesciences, Oneiro Lifesciences, Tatva Chintan Pharma, Zydus — แปลงจากมอเตอร์ AC ขับตรงเป็น PM ประหยัด 56–73%' },
+      { en: 'Cooling-tower fan retrofits — gearbox, belt-drive and direct-drive conversions', th: 'ปรับปรุงพัดลมหอทำความเย็น — แปลงจากระบบเกียร์ สายพาน และขับตรง' },
+      { en: 'Industrial and thermal power-plant cooling towers', th: 'หอทำความเย็นอุตสาหกรรมและโรงไฟฟ้าพลังความร้อน' },
+      { en: 'Process cooling in chemicals, pharma, food and tyre manufacturing', th: 'ระบบหล่อเย็นในอุตสาหกรรมเคมี ยา อาหาร และยางรถยนต์' },
     ],
+    /** Measured results from the technology partner's own installations.
+     *  Source: docs/AeroOptimus Permanent Magnet Motor + Fan Retrofits.pdf.
+     *  These are AeroOptimus Innovations (India) reference sites — NOT Good Luck
+     *  installations — and must stay attributed as such wherever rendered. */
+    referenceResults: {
+      partner: 'AeroOptimus Innovations',
+      partnerCountry: { en: 'India', th: 'อินเดีย' },
+      note: {
+        en: 'Measured results from our technology partner AeroOptimus Innovations at their reference installations in India.',
+        th: 'ผลการวัดจริงจาก AeroOptimus Innovations พันธมิตรด้านเทคโนโลยีของเรา ณ สถานที่ติดตั้งอ้างอิงในประเทศอินเดีย',
+      },
+      cases: [
+        { customer: 'Nestlé Sanand',            drive: 'gearbox',      savingsPct: 60 },
+        { customer: 'CEAT Tyres Nagpur',        drive: 'gearbox',      savingsPct: 70 },
+        { customer: 'Borosil Jhagadia',         drive: 'gearbox',      savingsPct: 70.81 },
+        { customer: 'AGI Glaspac Hyderabad',    drive: 'gearbox',      savingsPct: 72.8 },
+        { customer: 'Gharda Chemicals Ratnagiri', drive: 'gearbox',    savingsPct: 61.53 },
+        { customer: 'Vasudha Pharma Hyderabad', drive: 'gearbox',      savingsPct: 62 },
+        { customer: 'Pidilite Vapi',            drive: 'gearbox',      savingsPct: 77 },
+        { customer: 'HUL Haridwar',             drive: 'belt',         savingsPct: 63 },
+        { customer: 'ITC Haridwar',             drive: 'belt',         savingsPct: 60.26 },
+        { customer: 'Hester Lifesciences',      drive: 'direct',       savingsPct: 73 },
+        { customer: 'Oneiro Lifesciences Vadodara', drive: 'direct',   savingsPct: 71 },
+        { customer: 'Tatva Chintan Pharma Dahej',   drive: 'direct',   savingsPct: 71 },
+        { customer: 'Zydus Dabhasha',           drive: 'direct',       savingsPct: 56 },
+      ],
+    },
   },
   /** Case-study photography from the AeroOptimus deck (docs/AeroOptimus Permanent Magnet Motor + Fan Retrofits.pdf)
    *  not yet extracted to site assets — hero/gallery above use representative stock photography of rooftop
@@ -1039,11 +1077,27 @@ export const solutions: Solution[] = [
       { label: { en: 'Operating temperature', th: 'อุณหภูมิใช้งาน' }, value: '-45°C to 120°C' },
     ],
     applications: [
-      { en: 'Pidilite Vapi — combined with PM motor drive, 77% total power savings', th: 'พิดิไลท์ วาปี — ใช้ร่วมกับมอเตอร์ PM ประหยัดพลังงานรวม 77%' },
-      { en: 'AGI Glaspac Hyderabad — 72.8% power savings', th: 'AGI กลาสแพค ไฮเดอราบาด — ประหยัด 72.8%' },
-      { en: 'Gharda Chemicals Ratnagiri — 61.53% power savings', th: 'การ์ดา เคมิคอลส์ รัตนคีรี — ประหยัด 61.53%' },
+      { en: 'Retrofit onto existing cooling towers — blades tailor-made per tower', th: 'ติดตั้งทดแทนบนหอทำความเย็นเดิม — ใบพัดผลิตตามขนาดของแต่ละหอ' },
       { en: 'Industrial and thermal power-plant cooling towers', th: 'หอทำความเย็นอุตสาหกรรมและโรงไฟฟ้าพลังความร้อน' },
+      { en: 'Corrosive and high-temperature duty (-45°C to 120°C)', th: 'งานที่มีการกัดกร่อนและอุณหภูมิสูง (-45°C ถึง 120°C)' },
     ],
+    /** Partner reference sites. Pidilite's 77% is the cumulative figure for the
+     *  fan AND PM motor together (fan-only step measured 41%); AGI Glaspac and
+     *  Gharda are gearbox-drive motor+fan conversions, so none of these are
+     *  attributable to the blades alone. Source: AeroOptimus deck pp.13,16,17. */
+    referenceResults: {
+      partner: 'AeroOptimus Innovations',
+      partnerCountry: { en: 'India', th: 'อินเดีย' },
+      note: {
+        en: 'Measured at our technology partner AeroOptimus Innovations’ reference installations in India. Figures are for the combined fan and drive conversion, not the blades alone.',
+        th: 'วัดผลที่สถานที่ติดตั้งอ้างอิงของ AeroOptimus Innovations ในประเทศอินเดีย ตัวเลขเป็นผลรวมของการเปลี่ยนทั้งใบพัดและระบบขับ ไม่ใช่เฉพาะใบพัด',
+      },
+      cases: [
+        { customer: 'Pidilite Vapi',              drive: 'gearbox', savingsPct: 77 },
+        { customer: 'AGI Glaspac Hyderabad',      drive: 'gearbox', savingsPct: 72.8 },
+        { customer: 'Gharda Chemicals Ratnagiri', drive: 'gearbox', savingsPct: 61.53 },
+      ],
+    },
   },
   // Case-study photography from the AeroOptimus deck not yet extracted to site assets —
   // hero/gallery above use representative stock photography, not real installation photos.

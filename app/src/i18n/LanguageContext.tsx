@@ -17,7 +17,7 @@ const en: Dict = {
   'brand.hero.eyebrow': 'Since 2009 · Bangkok, Thailand',
   'brand.hero.title': 'Chemicals, plants, and specialty services — under one Bangkok roof.',
   'brand.hero.subtitle':
-    'Good Luck Wide Infinity Co., Ltd. formulates water-treatment chemicals, builds full-scale plants (RO, ETP, ZLD), supplies industrial chemicals, and operates our own robotic sludge-removal systems. Single-source. 22+ named Thai enterprise customers. NSF & Organic Certified lines available.',
+    'Good Luck Wide Infinity Co., Ltd. formulates water-treatment chemicals, builds full-scale plants (RO, ETP, ZLD), supplies industrial chemicals, and operates our own robotic sludge-removal systems. Single-source. 22+ named Thai enterprise customers.',
   'brand.pillars': 'Water. People. Future.',
 
   // Nav
@@ -41,7 +41,7 @@ const en: Dict = {
   'home.trust.customers': 'Named Thai enterprise customers',
   'home.trust.lab': 'In-house analytical lab',
   'home.trust.verticals': 'Industry verticals served',
-  'home.trust.certified': 'NSF & Organic Certified lines',
+  'home.trust.certified': 'NSF- and Organic-acceptable lines',
 
   'home.solutions.title': 'Single-source water management.',
   'home.solutions.subtitle':
@@ -146,7 +146,7 @@ const th: Dict = {
   'home.trust.customers': 'ลูกค้าองค์กรในไทย',
   'home.trust.lab': 'ห้องปฏิบัติการภายใน',
   'home.trust.verticals': 'อุตสาหกรรมที่ให้บริการ',
-  'home.trust.certified': 'ผลิตภัณฑ์รับรอง NSF และ Organic',
+  'home.trust.certified': 'ผลิตภัณฑ์ที่สอดคล้องข้อกำหนด NSF และ Organic',
 
   'home.solutions.title': 'ศูนย์รวมการจัดการน้ำครบวงจร',
   'home.solutions.subtitle':

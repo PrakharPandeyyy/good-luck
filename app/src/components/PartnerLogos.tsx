@@ -14,7 +14,9 @@ export default function PartnerLogos({ compact = false }: { compact?: boolean })
       <div className="container-mx">
         <div className="flex flex-col gap-6 lg:flex-row lg:items-center">
           <div className="lg:w-72 shrink-0">
-            <p className="text-eyebrow uppercase text-accent">
+            {/* Brand palette is blue/white/grey only — no red accent exists in
+                Good Luck's logo or collateral, so decorative red is not used. */}
+            <p className="text-eyebrow uppercase text-primary">
               {locale === 'th' ? 'ตัวแทนจำหน่ายอย่างเป็นทางการในไทย' : 'Authorized Dealer in Thailand'}
             </p>
             <h2 className="mt-2 text-heading-lg text-inverse-ink">

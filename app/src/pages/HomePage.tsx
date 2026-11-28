@@ -24,7 +24,7 @@ const TRUST_STATS = [
   { value: '22+', label: { en: 'Named Thai customers',    th: 'ลูกค้าองค์กรในไทย' } },
   { value: '5',   label: { en: 'Chemical programs',       th: 'โปรแกรมสารเคมี' } },
   { value: '26',  label: { en: 'Service lines',          th: 'สายบริการ' } },
-  { value: 'NSF', label: { en: 'Certified product lines', th: 'ผลิตภัณฑ์รับรอง NSF' } },
+  { value: 'NSF', label: { en: 'Acceptable product lines', th: 'ผลิตภัณฑ์ที่สอดคล้องข้อกำหนด NSF' } },
 ]
 
 const WHY_US = [
@@ -239,7 +239,7 @@ export default function HomePage() {
 
       {/* Robotic sludge flagship — editorial split with photo + capability cards */}
       <section className="relative overflow-hidden bg-brand-dark section-y">
-        <div className="absolute inset-0 opacity-30 mix-blend-screen" style={{ backgroundImage: 'radial-gradient(circle at 25% 30%, rgba(30,91,191,0.3), transparent 55%), radial-gradient(circle at 80% 70%, rgba(76,134,221,0.22), transparent 55%)' }} />
+        <div className="absolute inset-0 opacity-30 mix-blend-screen" style={{ backgroundImage: 'radial-gradient(circle at 25% 30%, rgba(0,96,192,0.3), transparent 55%), radial-gradient(circle at 80% 70%, rgba(61,132,220,0.22), transparent 55%)' }} />
         <div className="container-mx relative grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3 text-primary-on-dark">{locale === 'th' ? 'เรื่องราว' : 'Flagship specialty'}</p>
