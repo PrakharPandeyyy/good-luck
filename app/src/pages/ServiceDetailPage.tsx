@@ -4,6 +4,7 @@ import { motion } from 'framer-motion'
 import { ArrowRight, CheckCircle2, AlertTriangle, ArrowLeft, ImageIcon } from 'lucide-react'
 import SEO from '@/components/SEO'
 import Img from '@/components/Img'
+import ProcessFlow from '@/components/ProcessFlow'
 import { useLanguage } from '@/i18n/LanguageContext'
 import {
   ALL_CATEGORIES, getSolutionBySlug, getSolutionsByCategory, CATEGORY_LABELS, type Solution,
@@ -46,12 +47,18 @@ export default function ServiceDetailPage() {
     .filter((s) => s.slug !== slug)
     .slice(0, 4)
 
-  // Build image list: gallery + hero, only padding with generic category imagery
-  // when a solution has no real photography of its own at all.
+  // Only this solution's own photography counts. Generic category imagery is a
+  // last resort: it is stock that does not depict the product, so a real
+  // process diagram is always preferred over it.
   const ownImages = Array.from(new Set(
     [...(solution.gallery ?? []), solution.hero].filter((image): image is string => Boolean(image))
   ))
-  const images = ownImages.length > 0 ? ownImages : CATEGORY_FALLBACK[cat]
+  const hasProcess = Boolean(solution.process?.length)
+  // Lead with the diagram when we have no honest photograph of this product.
+  const leadWithDiagram = ownImages.length === 0 && hasProcess
+  const images = ownImages.length > 0
+    ? ownImages
+    : (hasProcess ? [] : CATEGORY_FALLBACK[cat])
 
   const mainImage = activeImage ?? images[0] ?? null
 
@@ -79,26 +86,33 @@ export default function ServiceDetailPage() {
       {/* Page hero */}
       <section className="bg-canvas">
         <div className="container-mx grid grid-cols-1 gap-10 py-12 lg:grid-cols-[1.2fr_1fr] lg:py-16">
-          {/* Gallery */}
+          {/* Gallery — or the process diagram, when we have no real photo */}
           <div>
-            <div className="overflow-hidden rounded-2xl border border-hairline bg-canvas-soft shadow-level-2">
-              {mainImage ? (
-                <Img
-                  src={mainImage}
-                  alt={titleText}
-                  priority="high"
-                  decoding="async"
-                  className="aspect-[16/10] w-full object-cover"
-                />
-              ) : (
-                <div className="grid aspect-[16/10] place-items-center bg-canvas-soft">
-                  <div className="text-center text-ink-subtle">
-                    <ImageIcon className="mx-auto h-10 w-10" />
-                    <p className="mt-2 text-body-sm">Image coming soon</p>
+            {leadWithDiagram ? (
+              <ProcessFlow
+                stages={solution.process!}
+                caption={{ en: 'Treatment train', th: 'ลำดับกระบวนการบำบัด' }}
+              />
+            ) : (
+              <div className="overflow-hidden rounded-2xl border border-hairline bg-canvas-soft shadow-level-2">
+                {mainImage ? (
+                  <Img
+                    src={mainImage}
+                    alt={titleText}
+                    priority="high"
+                    decoding="async"
+                    className="aspect-[16/10] w-full object-cover"
+                  />
+                ) : (
+                  <div className="grid aspect-[16/10] place-items-center bg-canvas-soft">
+                    <div className="text-center text-ink-subtle">
+                      <ImageIcon className="mx-auto h-10 w-10" />
+                      <p className="mt-2 text-body-sm">Image coming soon</p>
+                    </div>
                   </div>
-                </div>
-              )}
-            </div>
+                )}
+              </div>
+            )}
             {images.length > 1 && (
               <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-5">
                 {images.map((image, index) => (
@@ -160,6 +174,15 @@ export default function ServiceDetailPage() {
               {locale === 'th' ? 'รายละเอียด' : 'How this works'}
             </h2>
             <p className="mt-4 text-body-lg text-ink-muted">{descriptionText}</p>
+
+            {/* Skip when the diagram is already serving as the page hero. */}
+            {!leadWithDiagram && solution.process && solution.process.length > 0 && (
+              <ProcessFlow
+                className="mt-10"
+                stages={solution.process}
+                caption={{ en: 'Treatment train', th: 'ลำดับกระบวนการบำบัด' }}
+              />
+            )}
 
             <h3 className="mt-12 text-heading-lg text-ink">
               {locale === 'th' ? 'ประโยชน์' : 'Benefits'}

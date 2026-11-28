@@ -40,6 +40,12 @@ export interface ReferenceResults {
   }[]
 }
 
+/** One step in a treatment train, rendered by <ProcessFlow>. */
+export interface ProcessStage {
+  label: Bilingual
+  detail?: Bilingual
+}
+
 export interface Solution {
   slug: string
   title: Bilingual
@@ -52,6 +58,8 @@ export interface Solution {
   benefits: Bilingual[]
   specs?: Spec[]
   applications: Bilingual[]
+  /** Treatment train, drawn as a diagram instead of a stock photo. */
+  process?: ProcessStage[]
   /** Third-party reference installations — must be rendered with attribution. */
   referenceResults?: ReferenceResults
   legacyPath?: string
@@ -388,8 +396,9 @@ export const solutions: Solution[] = [
   {
     slug: 'sewage-treatment-plant',
     title: { en: 'Sewage Treatment Plant (STP)', th: 'โรงบำบัดน้ำเสีย (STP)' },
-    category: 'plants', icon: 'Waves', hero: '/media/products/real-plant-stp.jpg',
-    gallery: ['/media/products/real-plant-stp.jpg'],
+    // Hero omitted: previous image was low-resolution clip-art, not a product
+    // photograph. The process train below carries the page instead.
+    category: 'plants', icon: 'Waves',
     tagline: {
       en: 'Containerised and built-out STP plants for domestic and industrial flows.',
       th: 'โรงบำบัดน้ำเสียในคอนเทนเนอร์และแบบสร้างเต็มสำหรับน้ำเสียชุมชนและอุตสาหกรรม',
@@ -404,6 +413,15 @@ export const solutions: Solution[] = [
       { en: 'Auto control panels', th: 'แผงควบคุมอัตโนมัติ' },
       { en: 'Sized to population or BOD load', th: 'ขนาดตามประชากรหรือภาระ BOD' },
     ],
+    /** Train as drawn on the legacy STP page's own schematic. */
+    process: [
+      { label: { en: 'Bar screen', th: 'ตะแกรงดักขยะ' }, detail: { en: 'Removes gross solids and rags', th: 'ดักของแข็งขนาดใหญ่และเศษผ้า' } },
+      { label: { en: 'Equalisation tank', th: 'ถังปรับสมดุล' }, detail: { en: 'Evens out flow and load', th: 'ปรับอัตราการไหลและภาระให้สม่ำเสมอ' } },
+      { label: { en: 'Aeration tank', th: 'ถังเติมอากาศ' }, detail: { en: 'Biological breakdown of organics', th: 'ย่อยสลายสารอินทรีย์ด้วยชีวภาพ' } },
+      { label: { en: 'Tube settler', th: 'ถังตกตะกอนแบบท่อ' }, detail: { en: 'Separates biomass from treated water', th: 'แยกตะกอนชีวภาพออกจากน้ำที่บำบัดแล้ว' } },
+      { label: { en: 'Chlorine contact tank', th: 'ถังสัมผัสคลอรีน' }, detail: { en: 'Disinfection before discharge or reuse', th: 'ฆ่าเชื้อก่อนปล่อยหรือนำกลับมาใช้' } },
+      { label: { en: 'Sludge drying bed', th: 'ลานตากตะกอน' }, detail: { en: 'Dewaters waste sludge for disposal', th: 'รีดน้ำออกจากตะกอนเพื่อนำไปกำจัด' } },
+    ],
     applications: [
       { en: 'Factories', th: 'โรงงาน' },
       { en: 'Resorts', th: 'รีสอร์ท' },
@@ -416,8 +434,10 @@ export const solutions: Solution[] = [
   {
     slug: 'effluent-treatment-plant',
     title: { en: 'Effluent Treatment Plant (ETP)', th: 'โรงบำบัดน้ำเสียอุตสาหกรรม (ETP)' },
-    category: 'plants', icon: 'Recycle', hero: '/media/products/real-plant-etp.jpg',
-    gallery: ['/media/products/real-plant-etp.jpg'],
+    // Hero intentionally omitted: the previous image was a third party's flow
+    // diagram carrying an "ENVICARE SYSTEMS SERVICES" watermark. The process
+    // train below replaces it with our own drawing.
+    category: 'plants', icon: 'Recycle',
     tagline: {
       en: 'Industrial ETP — physical, chemical, and biological stages.',
       th: 'โรงงานบำบัดน้ำเสียอุตสาหกรรม — ขั้นตอนกายภาพ เคมี และชีวภาพ',
@@ -432,6 +452,19 @@ export const solutions: Solution[] = [
       { en: 'Turnkey delivery', th: 'จัดส่งแบบครบวงจร' },
       { en: 'Integrated with our chemistry program', th: 'บูรณาการกับโปรแกรมสารเคมีของเรา' },
     ],
+    /** Unit operations exactly as named on the legacy ETP page. */
+    process: [
+      { label: { en: 'Equalisation', th: 'การปรับสมดุล' }, detail: { en: 'Buffers variable flow and load', th: 'รองรับอัตราการไหลและภาระที่ผันแปร' } },
+      { label: { en: 'Physico-chemical treatment', th: 'การบำบัดทางกายภาพ-เคมี' }, detail: { en: 'Coagulation and flocculation', th: 'การรวมตะกอนและการจับกลุ่ม' } },
+      { label: { en: 'Biological treatment', th: 'การบำบัดทางชีวภาพ' }, detail: { en: 'Reduces COD and BOD', th: 'ลดค่า COD และ BOD' } },
+      { label: { en: 'Multimedia filtration', th: 'การกรองแบบมัลติมีเดีย' } },
+      { label: { en: 'Activated carbon treatment', th: 'การบำบัดด้วยถ่านกัมมันต์' } },
+      { label: { en: 'Chemical softening', th: 'การลดความกระด้างด้วยสารเคมี' } },
+      { label: { en: 'Ion exchange', th: 'การแลกเปลี่ยนไอออน' } },
+      { label: { en: 'Cartridge filtration', th: 'การกรองแบบคาร์ทริดจ์' } },
+      { label: { en: 'Ultrafiltration', th: 'อัลตราฟิลเตรชัน' } },
+      { label: { en: 'Reverse osmosis', th: 'รีเวิร์สออสโมซิส' }, detail: { en: 'Final polishing for reuse', th: 'ขัดเงาขั้นสุดท้ายเพื่อนำกลับมาใช้' } },
+    ],
     applications: [
       { en: 'Textile', th: 'สิ่งทอ' },
       { en: 'Pharma', th: 'เภสัชกรรม' },
@@ -443,15 +476,16 @@ export const solutions: Solution[] = [
   {
     slug: 'zero-liquid-discharge',
     title: { en: 'Zero Liquid Discharge (ZLD)', th: 'ระบบปล่อยน้ำเสียเป็นศูนย์ (ZLD)' },
-    category: 'plants', icon: 'ShieldCheck', hero: '/media/products/real-plant-zld.jpg',
-    gallery: ['/media/products/real-plant-zld.jpg'],
+    // Hero omitted: previous image was low-resolution clip-art, not a product
+    // photograph. The process train below carries the page instead.
+    category: 'plants', icon: 'ShieldCheck',
     tagline: {
       en: 'ZLD systems that recover water and salts — no liquid waste.',
       th: 'ระบบ ZLD ที่นำน้ำและเกลือกลับมาใช้ — ไม่มีน้ำเสียปล่อยทิ้ง',
     },
     description: {
-      en: 'ZLD trains combining evaporation, crystallisation and salt recovery to deliver closed-loop water and zero liquid waste.',
-      th: 'ระบบ ZLD ที่รวมการระเหย การตกผลึก และการนำเกลือกลับมาใช้ เพื่อให้ได้น้ำในวงจรปิดและไม่มีของเสียเหลว',
+      en: 'Wastewater passes through a train of unit operations — preliminary filtration, ultrafiltration and reverse osmosis, then evaporation, crystallisation and product-water polishing — so that water and salts are recovered and no liquid effluent leaves the site.',
+      th: 'น้ำเสียผ่านชุดกระบวนการต่อเนื่อง — การกรองเบื้องต้น อัลตราฟิลเตรชัน และรีเวิร์สออสโมซิส จากนั้นจึงระเหย ตกผลึก และขัดเงาน้ำผลิตภัณฑ์ — เพื่อนำน้ำและเกลือกลับมาใช้ โดยไม่มีน้ำเสียออกจากโรงงาน',
     },
     benefits: [
       { en: 'Zero liquid waste', th: 'ไม่มีของเสียเหลว' },
@@ -459,11 +493,20 @@ export const solutions: Solution[] = [
       { en: 'Reduces disposal cost', th: 'ลดค่ากำจัด' },
       { en: 'Compliant with strict discharge norms', th: 'เป็นไปตามข้อกำหนดการปล่อยน้ำทิ้งที่เข้มงวด' },
     ],
+    /** Unit operations exactly as named on the legacy ZLD page. */
+    process: [
+      { label: { en: 'Preliminary filtration', th: 'การกรองเบื้องต้น' }, detail: { en: 'Removes gross and suspended solids', th: 'กำจัดของแข็งขนาดใหญ่และแขวนลอย' } },
+      { label: { en: 'Ultrafiltration', th: 'อัลตราฟิลเตรชัน' } },
+      { label: { en: 'Reverse osmosis', th: 'รีเวิร์สออสโมซิส' }, detail: { en: 'Concentrates the dissolved load', th: 'ทำให้สารละลายเข้มข้นขึ้น' } },
+      { label: { en: 'Evaporation', th: 'การระเหย' } },
+      { label: { en: 'Crystallisation', th: 'การตกผลึก' }, detail: { en: 'Recovers salts as solids', th: 'นำเกลือกลับมาในรูปของแข็ง' } },
+      { label: { en: 'Product water polishing', th: 'การขัดเงาน้ำผลิตภัณฑ์' }, detail: { en: 'Final quality for reuse', th: 'คุณภาพขั้นสุดท้ายสำหรับนำกลับมาใช้' } },
+    ],
     applications: [
-      { en: 'Chemical process industries', th: 'อุตสาหกรรมกระบวนการเคมี' },
-      { en: 'Textile (dyeing & wash)', th: 'สิ่งทอ (ย้อมและล้าง)' },
-      { en: 'Power (cooling-tower blowdown)', th: 'โรงไฟฟ้า (น้ำทิ้งจากหอทำความเย็น)' },
-      { en: 'Pharma', th: 'เภสัชกรรม' },
+      { en: 'Chemical process industries — regulatory compliance and water recovery', th: 'อุตสาหกรรมกระบวนการเคมี — การปฏิบัติตามกฎระเบียบและการนำน้ำกลับมาใช้' },
+      { en: 'Textiles — dyeing and wash-water treatment and recycle', th: 'สิ่งทอ — บำบัดและหมุนเวียนน้ำย้อมและน้ำล้าง' },
+      { en: 'Power plants — cooling-tower blowdown recycle', th: 'โรงไฟฟ้า — หมุนเวียนน้ำทิ้งจากหอทำความเย็น' },
+      { en: 'Pharma — water reuse and regulatory compliance', th: 'เภสัชกรรม — การนำน้ำกลับมาใช้และการปฏิบัติตามกฎระเบียบ' },
     ],
     legacyPath: 'zero-liquid-discharge.php',
   },
