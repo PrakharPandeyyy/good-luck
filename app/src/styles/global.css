@@ -1,0 +1,356 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* === Base — Linear-style dark canvas, hairline ladder ===================== */
+
+@layer base {
+  :root {
+    --canvas: #F4F8FC;
+    --surface-1: #FFFFFF;
+    --surface-2: #EDF3FA;
+    --surface-3: #E1EAF5;
+    --hairline: #D8E2EE;
+    --hairline-strong: #B9C9DD;
+    --ink: #0B2545;
+    --ink-muted: #43597A;
+    /* Darkened from #6E8099 (3.78:1 — failed WCAG AA) to 4.86:1 on canvas. */
+    --ink-subtle: #5F6E84;
+    --primary: #1E5BBF;
+    --primary-deep: #17499A;
+    --primary-press: #113A7D;
+    --primary-soft: #4C86DD;
+    /* Text-on-dark blue: --primary-soft is only 3.91:1 on --brand-dark; this is 6.32:1. */
+    --primary-on-dark: #7FB0EA;
+    --primary-subdued: #E7EFFC;
+    --accent: #D32F2F;
+    --accent-deep: #B32424;
+    --accent-soft: #F6DADA;
+    --accent-subdued: #FDEDED;
+    --brand-dark: #0E2A52;
+    --success: #1F9254;
+    --danger: #D32F2F;
+    --warning: #C77700;
+    --inverse-canvas: #FFFFFF;
+    --inverse-ink: #0B2545;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--canvas);
+    color: var(--ink);
+    font-family: 'Inter', 'Inter var', system-ui, -apple-system, sans-serif;
+    font-feature-settings: 'ss01' 1, 'cv11' 1;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--ink);
+    font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  ::selection { background: var(--primary-deep); color: var(--inverse-canvas); }
+
+  .tnum { font-variant-numeric: tabular-nums; font-feature-settings: 'tnum' 1; }
+}
+
+/* === Component classes =================================================== */
+
+@layer components {
+  .container-mx { @apply mx-auto w-full max-w-container px-6 md:px-8; }
+
+  /* Buttons — Linear-style flat, 8px radius */
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-button transition-colors;
+    background: var(--primary); color: var(--inverse-canvas);
+  }
+  .btn-primary:hover { background: var(--primary-deep); }
+  .btn-primary:active { background: var(--primary-press); }
+
+  .btn-primary-pill {
+    @apply inline-flex items-center justify-center gap-2 rounded-pill px-4 py-2 text-button transition-colors;
+    background: var(--primary); color: var(--inverse-canvas);
+  }
+  .btn-primary-pill:hover { background: var(--primary-deep); }
+
+  .btn-primary-on-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-button transition-colors;
+    background: var(--inverse-canvas); color: var(--inverse-ink);
+  }
+  .btn-primary-on-light:hover { background: var(--primary-soft); }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-button transition-colors;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+  }
+  .btn-secondary:hover { background: var(--surface-3); }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-button transition-colors;
+    color: var(--ink);
+  }
+  .btn-ghost:hover { background: var(--surface-1); }
+
+  .btn-on-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-4 py-2 text-button transition-colors;
+    background: var(--surface-3); color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+  }
+  .btn-on-dark:hover { background: var(--primary-deep); border-color: var(--primary); }
+
+  .btn-icon-circular {
+    @apply inline-grid place-items-center rounded-pill transition-colors;
+    width: 36px; height: 36px;
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--hairline);
+  }
+  .btn-icon-circular:hover { background: var(--surface-3); }
+
+  /* Cards */
+  .card-feature {
+    @apply rounded-lg p-6 transition-colors;
+    background: var(--surface-1); border: 1px solid var(--hairline);
+    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
+  }
+  .card-feature:hover { background: var(--surface-2); border-color: var(--hairline-strong); }
+
+  .card-feature-light {
+    @apply rounded-lg p-6;
+    background: var(--inverse-canvas); border: 1px solid #E3E8EE;
+    box-shadow: 0 1px 3px rgba(13,37,61,0.08); color: var(--inverse-ink);
+  }
+
+  .card-pricing {
+    @apply rounded-lg p-8;
+    background: var(--surface-1); border: 1px solid var(--hairline);
+  }
+
+  .card-pricing-featured {
+    @apply rounded-lg p-8;
+    background: var(--surface-2); border: 1px solid var(--hairline-strong);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  .card-product {
+    @apply rounded-lg overflow-hidden;
+    background: var(--surface-1); border: 1px solid var(--hairline);
+  }
+  .card-product .card-product-body { @apply p-6; }
+
+  .surface-1-panel {
+    @apply rounded-lg;
+    background: var(--surface-1); border: 1px solid var(--hairline);
+  }
+
+  .icon-tile-10 {
+    @apply grid place-items-center rounded-md;
+    width: 40px; height: 40px;
+    background: var(--surface-2); color: var(--primary);
+  }
+
+  /* Forms */
+  .text-input {
+    @apply w-full rounded-md px-3 py-2 text-body transition-colors;
+    background: var(--surface-1); color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+  }
+  .text-input:focus {
+    outline: none; border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(30,91,191,0.18);
+  }
+
+  .text-input-on-dark {
+    @apply w-full rounded-md px-3 py-2 text-body transition-colors;
+    background: rgba(255,255,255,0.06); color: #FFFFFF;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .text-input-on-dark:focus {
+    outline: none; border-color: var(--primary-soft);
+    box-shadow: 0 0 0 3px rgba(76,134,221,0.18);
+  }
+
+  .dropdown-select {
+    @apply appearance-none w-full rounded-md px-3 py-2 text-body pr-9 transition-colors;
+    background: var(--surface-1); color: var(--ink);
+    border: 1px solid var(--hairline-strong);
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%237E8896' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+    background-repeat: no-repeat; background-position: right 12px center;
+  }
+
+  /* Pills */
+  .pill-tag-soft {
+    @apply inline-flex items-center gap-1 rounded-md px-2 py-1 text-micro;
+    /* --primary-soft here was 3.15:1 on --primary-subdued; --primary is 5.49:1. */
+    background: var(--primary-subdued); color: var(--primary);
+  }
+  .pill-status {
+    @apply inline-flex items-center gap-1 rounded-pill px-2 py-1 text-caption;
+    background: var(--surface-2); color: var(--ink-muted);
+    border: 1px solid var(--hairline);
+  }
+  .pill-status.success { background: rgba(31,146,84,0.12); color: #15803D; border-color: transparent; }
+  .pill-status.warning { background: rgba(199,119,0,0.12); color: #92400E; border-color: transparent; }
+
+  /* Tables (industrial chemicals advanced view) */
+  .table-row {
+    @apply text-body-sm;
+    background: var(--canvas);
+    border-top: 1px solid var(--hairline);
+    color: var(--ink);
+  }
+  .table-row:hover { background: var(--surface-1); }
+  .table-cell-header {
+    @apply px-4 py-3 text-micro text-ink-subtle uppercase text-left;
+    background: var(--surface-2);
+  }
+  .table-cell-body { @apply px-4 py-3 text-body-sm text-ink-muted; }
+
+  /* Nav */
+  .nav-bar {
+    @apply sticky top-0 z-40 w-full;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--hairline);
+    height: 56px;
+  }
+  .nav-link { @apply text-body-sm transition-colors; color: var(--ink-muted); }
+  .nav-link:hover, .nav-link[aria-current='page'] { color: var(--ink); }
+
+  .nav-cta {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3 py-2 text-button transition-colors;
+    background: var(--primary); color: var(--inverse-canvas);
+    height: 36px;
+  }
+  .nav-cta:hover { background: var(--primary-deep); }
+
+  /* Hero — bright industrial: light canvas + blue radial glow + faint ripple motif */
+  .mesh-hero {
+    background-image: linear-gradient(180deg, #F4F8FC 0%, #EDF3FA 55%, #FFFFFF 100%);
+    position: relative; overflow: hidden;
+  }
+  .mesh-hero::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(30,91,191,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .mesh-hero::after {
+    content: ''; position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 20% 30%, rgba(30,91,191,0.06) 0%, transparent 40%),
+      radial-gradient(circle at 80% 70%, rgba(76,134,221,0.08) 0%, transparent 40%);
+    pointer-events: none;
+  }
+
+  .mesh-dark-band {
+    background: var(--surface-1);
+    border-top: 1px solid var(--hairline);
+    border-bottom: 1px solid var(--hairline);
+  }
+  .mesh-soft-band { background: var(--surface-1); }
+
+  /* Footer — intentionally the one dark-grounded surface on the site */
+  .footer-dark {
+    background: var(--brand-dark);
+    border-top: 1px solid var(--brand-dark);
+    color: rgba(255,255,255,0.68);
+    padding: 64px 0 32px;
+  }
+  .footer-dark h4 { @apply text-micro uppercase mb-4; color: rgba(255,255,255,0.85); }
+  .footer-dark a:hover { color: #FFFFFF; }
+  /* These utility classes are tuned for light grounds elsewhere on the site;
+     footer-dark is the one deliberately dark surface, so redirect them to
+     light-on-navy equivalents scoped to this section only. */
+  .footer-dark .text-ink-subtle,
+  .footer-dark .text-ink-muted,
+  .footer-dark .text-ink { color: rgba(255,255,255,0.68); }
+  .footer-dark a.text-ink-muted:hover,
+  .footer-dark a.text-ink:hover,
+  .footer-dark .hover\:text-ink:hover { color: #FFFFFF; }
+  .footer-dark .text-primary { color: var(--primary-on-dark); }
+  .footer-dark .btn-ghost { color: rgba(255,255,255,0.75); }
+  .footer-dark .btn-ghost:hover { background: rgba(255,255,255,0.08); color: #FFFFFF; }
+
+  /* Type helpers */
+  .eyebrow { @apply text-eyebrow uppercase; color: var(--primary); }
+
+  .breadcrumb { @apply flex flex-wrap items-center gap-2 text-caption text-ink-subtle; }
+  .breadcrumb a { @apply hover:text-primary; }
+  .breadcrumb .separator { color: var(--hairline-strong); }
+
+  .link-on-light { color: var(--primary); }
+  .link-on-light:hover { color: var(--primary-deep); text-decoration: underline; }
+
+  .link-on-dark { color: var(--primary-on-dark); }
+  .link-on-dark:hover { color: #FFFFFF; text-decoration: underline; }
+
+  /* Page hero — used by category / detail / about / contact / quote pages */
+  .page-hero {
+    @apply pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-24;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .page-hero-dark {
+    @apply pt-12 pb-12 sm:pt-16 sm:pb-16 lg:pt-24 lg:pb-24;
+    background: var(--surface-1);
+    border-bottom: 1px solid var(--hairline);
+  }
+
+  .section-y { @apply py-12 sm:py-16 lg:py-24; }
+  .section-y-sm { @apply py-8 sm:py-12 lg:py-16; }
+}
+
+/* === Thai letter-spacing fix ============================================== */
+/* Inter renders Thai vowels tightly under -0.01em; reset for lang="th"     */
+html[lang='th'] h1, html[lang='th'] h2, html[lang='th'] h3 {
+  letter-spacing: 0;
+}
+
+/* === Industrial-chemicals table → card responsive switch =================== */
+@media (max-width: 768px) {
+  .chem-table thead { display: none; }
+  .chem-table tr { display: block; padding: 12px 16px; border-bottom: 1px solid var(--hairline); }
+  .chem-table td {
+    display: flex; gap: 12px; align-items: baseline;
+    justify-content: space-between; padding: 4px 0; border: none;
+  }
+  /* Only emit a stacked label when the cell actually carries a meaningful one.
+     Tables whose columns are already self-describing (a spec sheet's own
+     field/value pair) opt out via .chem-table--self-labelled. */
+  .chem-table td[data-label]::before {
+    content: attr(data-label);
+    flex: 0 0 auto;
+    max-width: 45%;
+    color: var(--ink-subtle);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    font-weight: 500;
+  }
+  .chem-table td { text-align: right; }
+  .chem-table td::before { text-align: left; }
+
+  .chem-table--self-labelled tr { display: grid; grid-template-columns: 1fr; gap: 2px; }
+  .chem-table--self-labelled td { display: block; text-align: left; padding: 0; }
+  .chem-table--self-labelled td::before { content: none; }
+}
+
+/* === Reduced motion ======================================================= */
+/* The site uses Framer Motion scroll reveals and hover lifts throughout.
+   Honour the OS setting: collapse every transition/animation to a no-op so
+   content still lands in its final state rather than never appearing. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  html { scroll-behavior: auto; }
+}

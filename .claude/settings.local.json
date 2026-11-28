@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(awk '/category: .sludge./{print NR\": \"$0}' src/data/services.ts)",
+      "Bash(awk -F\"'\" 'NR>=1{print}')"
+    ]
+  }
+}
