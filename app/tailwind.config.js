@@ -50,6 +50,18 @@ export default {
         'inverse-canvas': '#FFFFFF',
         'inverse-ink': '#0B2545',
       },
+      // Elevation, finally defined — shadow-level-* was used in 33 places and
+      // existed nowhere, so every card was relying on a stray rgba(0,0,0,.4)
+      // left over from the old dark theme.
+      //
+      // Tinted with the ink navy rather than black, and kept deliberately
+      // shallow: this is an engineering site, so depth comes from hairline
+      // rules and hierarchy, not from floating cards.
+      boxShadow: {
+        'level-1': '0 1px 2px rgba(11,37,69,0.05)',
+        'level-2': '0 2px 8px rgba(11,37,69,0.07)',
+        'level-3': '0 12px 32px rgba(11,37,69,0.10)',
+      },
       fontFamily: {
         sans: ['Inter', 'Inter var', "'Helvetica Neue'", 'system-ui', '-apple-system', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],

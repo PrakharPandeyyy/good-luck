@@ -191,7 +191,7 @@ export default function HeroVideo() {
                   </Link>
                   <Link
                     to="/solutions"
-                    className="inline-flex items-center gap-2 rounded-md border border-white/25 bg-white/10 px-4 py-2 text-button font-medium text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+                    className="inline-flex items-center gap-2 rounded-md border border-white/70 px-4 py-2 text-button font-medium text-white transition-colors hover:bg-white hover:text-brand-dark"
                   >
                     {locale === 'th' ? 'ดูโซลูชันทั้งหมด' : 'Explore all solutions'}
                   </Link>
@@ -225,7 +225,7 @@ export default function HeroVideo() {
               type="button"
               onClick={() => setPaused((p) => !p)}
               aria-label={paused ? 'Resume' : 'Pause'}
-              className="grid h-8 w-8 place-items-center rounded-full border border-white/25 bg-white/10 text-white backdrop-blur-sm transition-colors hover:bg-white/20"
+              className="grid h-8 w-8 place-items-center rounded-full border border-white/60 text-white transition-colors hover:bg-white hover:text-brand-dark"
             >
               {paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}
             </button>

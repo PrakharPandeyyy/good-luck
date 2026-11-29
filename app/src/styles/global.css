@@ -116,10 +116,13 @@
   .btn-icon-circular:hover { background: var(--surface-3); }
 
   /* Cards */
+  /* Surfaces are defined by a hairline rule, not by a drop shadow. The old
+     rule carried box-shadow 0 1px 2px rgba(0,0,0,0.4) — a 40%-black shadow
+     authored for the previous dark theme, which drew a hard grey line under
+     every card once the canvas turned white. */
   .card-feature {
     @apply rounded-lg p-6 transition-colors;
     background: var(--surface-1); border: 1px solid var(--hairline);
-    box-shadow: 0 1px 2px rgba(0,0,0,0.4);
   }
   .card-feature:hover { background: var(--surface-2); border-color: var(--hairline-strong); }
 
@@ -232,22 +235,15 @@
   }
   .nav-cta:hover { background: var(--primary-deep); }
 
-  /* Hero — bright industrial: light canvas + blue radial glow + faint ripple motif */
+  /* Flat planes, not atmosphere.
+     This previously stacked three layers of blue radial "mesh" blobs. Soft
+     coloured glows read as consumer-SaaS decoration; an engineering supplier
+     reads as flat surfaces separated by rules. One hairline does the work the
+     gradients were attempting. */
   .mesh-hero {
-    background-image: linear-gradient(180deg, #F4F8FC 0%, #EDF3FA 55%, #FFFFFF 100%);
-    position: relative; overflow: hidden;
-  }
-  .mesh-hero::before {
-    content: ''; position: absolute; inset: 0;
-    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(0,96,192,0.12) 0%, transparent 70%);
-    pointer-events: none;
-  }
-  .mesh-hero::after {
-    content: ''; position: absolute; inset: 0;
-    background:
-      radial-gradient(circle at 20% 30%, rgba(0,96,192,0.06) 0%, transparent 40%),
-      radial-gradient(circle at 80% 70%, rgba(61,132,220,0.08) 0%, transparent 40%);
-    pointer-events: none;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--hairline);
+    position: relative;
   }
 
   .mesh-dark-band {

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
   ArrowRight, CheckCircle2, FlaskConical, Microscope, Gauge, Headphones, Settings2,
-  Leaf, Bot, Layers, ShieldCheck, ChevronRight, Sparkles, Beaker, Disc3, Droplets,
+  Leaf, Bot, Layers, ShieldCheck, ChevronRight, Beaker, Disc3,
   Waves, Filter, CircleDot, Fan,
 } from 'lucide-react'
 import SEO from '@/components/SEO'
@@ -119,7 +119,10 @@ export default function HomePage() {
                       className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-canvas/85 via-canvas/30 to-transparent" />
-                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-pill bg-canvas/70 px-3 py-1 text-caption font-medium text-ink backdrop-blur-md">
+                    {/* Solid, not glass: a 70%-opaque blurred pill sat on top of
+                        photography of unpredictable brightness, so legibility
+                        varied per image. A flat white chip is always readable. */}
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-2 rounded-md bg-surface-1 px-3 py-1.5 text-caption font-medium text-ink shadow-level-1">
                       <Icon className="h-3.5 w-3.5 text-primary" />
                       {l(CATEGORY_LABELS[category], locale)}
                     </span>
@@ -239,7 +242,6 @@ export default function HomePage() {
 
       {/* Robotic sludge flagship — editorial split with photo + capability cards */}
       <section className="relative overflow-hidden bg-brand-dark section-y">
-        <div className="absolute inset-0 opacity-30 mix-blend-screen" style={{ backgroundImage: 'radial-gradient(circle at 25% 30%, rgba(0,96,192,0.3), transparent 55%), radial-gradient(circle at 80% 70%, rgba(61,132,220,0.22), transparent 55%)' }} />
         <div className="container-mx relative grid grid-cols-1 gap-12 lg:grid-cols-2">
           <div>
             <p className="eyebrow mb-3 text-primary-on-dark">{locale === 'th' ? 'เรื่องราว' : 'Flagship specialty'}</p>
@@ -391,12 +393,12 @@ export default function HomePage() {
             {ALL_VERTICALS.map((vertical, index) => (
               <li
                 key={index}
-                className="card-feature flex items-center gap-3"
+                className="rounded-md border border-hairline bg-surface-1 px-3 py-2.5 text-body-sm text-ink transition-colors hover:border-hairline-strong"
               >
-                <span className="icon-tile-10">
-                  <Droplets className="h-5 w-5" />
-                </span>
-                <span className="text-body-sm text-ink">{l(vertical, locale)}</span>
+                {/* Eleven industries previously each carried an identical
+                    Droplets icon. Repeating one glyph across a list adds no
+                    information and reads as filler; the words are the content. */}
+                {l(vertical, locale)}
               </li>
             ))}
           </ul>
@@ -409,15 +411,21 @@ export default function HomePage() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: index * 0.04 }}
-                className="card-pricing flex items-center gap-4 p-5"
+                className="card-feature flex flex-col gap-2 p-5"
               >
-                <div className="grid h-12 w-12 shrink-0 place-items-center rounded-md bg-primary-subdued text-primary">
-                  <Sparkles className="h-5 w-5" />
-                </div>
-                <div className="min-w-0">
-                  <p className="truncate text-body font-semibold text-ink">{customer.name}</p>
-                  <p className="truncate text-caption text-ink-subtle">{l(customer.vertical, locale)}</p>
-                </div>
+                {/* No icon. Every one of these cards previously carried the
+                    same Sparkles glyph, which conveyed nothing and is a
+                    hallmark of generated layouts. The space now holds what we
+                    actually supply this customer — real, specific, scannable. */}
+                <p className="text-body font-semibold leading-snug text-ink">{customer.name}</p>
+                <p className="text-caption text-ink-subtle">{l(customer.vertical, locale)}</p>
+                {customer.products.length > 0 && (
+                  <ul className="mt-1 flex flex-wrap gap-1.5">
+                    {customer.products.slice(0, 4).map((p, i) => (
+                      <li key={i} className="pill-tag-soft">{l(p, locale)}</li>
+                    ))}
+                  </ul>
+                )}
               </motion.article>
             ))}
           </div>
