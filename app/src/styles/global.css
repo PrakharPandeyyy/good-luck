@@ -16,16 +16,22 @@
     --ink-muted: #43597A;
     /* Darkened from #6E8099 (3.78:1 — failed WCAG AA) to 4.86:1 on canvas. */
     --ink-subtle: #5F6E84;
-    /* Brand blues sampled from Good Luck's own marketing collateral
-       (website/docs/ posters) and the logo mark — not invented.
-       #0060C0 = 5.73:1 on canvas, 6.11:1 for white text on it. */
-    --primary: #0060C0;
-    --primary-deep: #003C9C;
-    --primary-press: #002E7A;
-    --primary-soft: #3D84DC;
+    /* Brand blues derived from the LOGO MARK, which is the authoritative
+       source — the marketing posters turned out to be AI-generated, so their
+       colour is not brand evidence.
+       Logo sampled at #378DD4 = HSL(207deg, 65%, 52%): a water blue.
+       The scale below holds that hue and saturation and varies only
+       lightness, so every blue on the site is a relative of the mark.
+       --primary-bright IS the logo colour; at 3.36:1 it is for graphics,
+       fills and rules, never small text. --primary is 6.19:1 on canvas. */
+    --primary-bright: #368CD4;
+    --primary: #1D6098;
+    --primary-deep: #144A76;
+    --primary-press: #0F395C;
+    --primary-soft: #5BA3DD;
     /* Text-on-dark blue: --primary-soft is only 3.91:1 on --brand-dark; this is 6.32:1. */
     --primary-on-dark: #7FB0EA;
-    --primary-subdued: #E7EFFC;
+    --primary-subdued: #E7EEF3;
     --accent: #D32F2F;
     --accent-deep: #B32424;
     --accent-soft: #F6DADA;
@@ -170,7 +176,7 @@
   }
   .text-input:focus {
     outline: none; border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(0,96,192,0.18);
+    box-shadow: 0 0 0 3px rgba(54,140,212,0.22);
   }
 
   .text-input-on-dark {
@@ -180,7 +186,7 @@
   }
   .text-input-on-dark:focus {
     outline: none; border-color: var(--primary-soft);
-    box-shadow: 0 0 0 3px rgba(61,132,220,0.18);
+    box-shadow: 0 0 0 3px rgba(91,163,221,0.22);
   }
 
   .dropdown-select {

@@ -57,10 +57,12 @@ export default function ProcessFlow({ stages, caption, className = '' }: Props) 
             transition={{ duration: 0.3, delay: Math.min(i, 8) * 0.05 }}
             className="relative flex gap-3"
           >
-            {/* Stage index — the spine of the drawing */}
+            {/* Stage index. Circular rather than square, and tinted with the
+                logo's own bright blue: this is a water company, and a softer
+                mark reads as flow rather than as a parts list. */}
             <span
               aria-hidden="true"
-              className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-md border border-primary/25 bg-primary-subdued text-caption font-semibold tabular-nums text-primary"
+              className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-primary-bright/12 font-mono text-caption font-medium tabular-nums text-primary ring-1 ring-primary-bright/30"
             >
               {i + 1}
             </span>
@@ -76,12 +78,13 @@ export default function ProcessFlow({ stages, caption, className = '' }: Props) 
               )}
             </div>
 
-            {/* Connector to the next stage. Hidden on the last item and at the
-                end of each row, where it would point into empty space. */}
+            {/* Connector to the next stage: a short gradient that fades out in
+                the direction of travel, so the eye reads movement through the
+                train rather than a static divider rule. */}
             {i < stages.length - 1 && (
               <span
                 aria-hidden="true"
-                className="pointer-events-none absolute -right-2 top-4 hidden h-px w-4 bg-hairline-strong sm:block"
+                className="pointer-events-none absolute -right-3 top-4 hidden h-px w-5 bg-gradient-to-r from-primary-bright/60 to-transparent sm:block"
               />
             )}
           </motion.li>

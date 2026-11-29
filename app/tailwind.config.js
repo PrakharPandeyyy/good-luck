@@ -28,14 +28,17 @@ export default {
         ink: { DEFAULT: '#0B2545', muted: '#43597A', subtle: '#5F6E84' },
         // Sampled from Good Luck's own collateral + logo mark, not invented.
         primary: {
-          DEFAULT: '#0060C0',
-          deep: '#003C9C',
-          press: '#002E7A',
-          soft: '#3D84DC',
+          // Derived from the logo mark (#378DD4, HSL 207/65/52), not from the
+          // AI-generated posters. `bright` is the logo colour itself.
+          DEFAULT: '#1D6098',
+          bright: '#368CD4',
+          deep: '#144A76',
+          press: '#0F395C',
+          soft: '#5BA3DD',
           // Text-on-dark-surface blue. `soft` only reaches 3.91:1 on brand-dark;
           // this hits 6.32:1. Use on navy/footer sections, never on light.
           'on-dark': '#7FB0EA',
-          subdued: '#E7EFFC',
+          subdued: '#E7EEF3',
         },
         accent: {
           DEFAULT: '#D32F2F',
