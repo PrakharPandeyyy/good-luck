@@ -1,12 +1,11 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Search, FileQuestion, ArrowRight, LayoutGrid, Table2, FlaskConical } from 'lucide-react'
+import { Search, ArrowRight, LayoutGrid, Table2, FlaskConical } from 'lucide-react'
 import SEO from '@/components/SEO'
 import { useLanguage } from '@/i18n/LanguageContext'
-import {
-  industrialChemicals, INDUSTRIAL_CATEGORY_LABELS, type IndustrialChemicalCategory,
-} from '@/data/industrialChemicals'
+import { INDUSTRIAL_CATEGORY_LABELS, type IndustrialChemicalCategory } from '@/data/industrialChemicals'
+import { catalogProducts } from '@/data/industrialCatalog'
 import { l } from '@/i18n/bilingual'
 
 type FilterState = 'all' | IndustrialChemicalCategory[]
@@ -20,13 +19,16 @@ export default function IndustrialChemicalsPage() {
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return industrialChemicals.filter((c) => {
-      if (c.id.startsWith('placeholder')) return false
+    return catalogProducts.filter((c) => {
+      // Search across everything a buyer might actually type: either language
+      // of the name, the grade or principal ("Nouryon", "Flake"), and the
+      // country of origin.
       const matchesQ =
         q.length === 0 ||
-        l(c.name, locale).toLowerCase().includes(q) ||
-        (c.casNumber ?? '').toLowerCase().includes(q) ||
-        (c.applications ?? []).some((a) => l(a, locale).toLowerCase().includes(q))
+        c.name.en.toLowerCase().includes(q) ||
+        c.name.th.toLowerCase().includes(q) ||
+        (c.grade ?? '').toLowerCase().includes(q) ||
+        (c.origin?.en ?? '').toLowerCase().includes(q)
       const matchesCat = category === ALL || category.includes(c.category)
       return matchesQ && matchesCat
     })
@@ -62,8 +64,8 @@ export default function IndustrialChemicalsPage() {
           </h1>
           <p className="mt-6 max-w-3xl text-body-lg text-ink-muted">
             {locale === 'th'
-              ? 'กรด ด่าง เกลือ ฟลูออไรด์ ออกไซด์ และเกรดพิเศษ บรรจุภัณฑ์มาตรฐานอุตสาหกรรม แหล่งส่งจากสหรัฐอเมริกาและไทย'
-              : 'Acids, alkalis, salts, fluorides, oxides, and specialty grades. Packed to industrial standards, sourced U.S.A. and Thailand.'}
+              ? '119 รายการ ครอบคลุมกรด ด่าง เกลือ ฟลูออไรด์ ออกไซด์ และเกรดพิเศษ นำเข้าจาก 17 ประเทศ บรรจุตามมาตรฐานอุตสาหกรรม'
+              : '119 products across acids, alkalis, salts, fluorides, oxides and specialty grades — sourced from 17 countries and packed to industrial standards.'}
           </p>
         </div>
       </section>
@@ -76,7 +78,7 @@ export default function IndustrialChemicalsPage() {
               <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-ink-subtle" />
               <input
                 className="text-input pl-9"
-                placeholder={locale === 'th' ? 'ค้นหาชื่อ CAS หรือการใช้งาน' : 'Search by name, CAS, or application'}
+                placeholder={locale === 'th' ? 'ค้นหาชื่อ เกรด หรือแหล่งผลิต' : 'Search by name, grade, or origin'}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 aria-label={locale === 'th' ? 'ค้นหาสารเคมีอุตสาหกรรม' : 'Search industrial chemicals'}
@@ -134,7 +136,7 @@ export default function IndustrialChemicalsPage() {
           </div>
 
           <p className="tnum text-caption text-ink-subtle mb-4">
-            {locale === 'th' ? 'พบ ' : ''}{filtered.length}{locale === 'th' ? ' จาก ' : ' of '}{industrialChemicals.filter((c) => !c.id.startsWith('placeholder')).length}{locale === 'th' ? ' ผลิตภัณฑ์' : ' products'}
+            {locale === 'th' ? 'พบ ' : ''}{filtered.length}{locale === 'th' ? ' จาก ' : ' of '}{catalogProducts.length}{locale === 'th' ? ' ผลิตภัณฑ์' : ' products'}
           </p>
 
           {view === 'cards' ? (
@@ -153,32 +155,33 @@ export default function IndustrialChemicalsPage() {
                     <div className="min-w-0">
                       <h3 className="text-heading-md text-ink">{l(c.name, locale)}</h3>
                       <p className="mt-1 text-caption text-ink-subtle">
-                        {l(INDUSTRIAL_CATEGORY_LABELS[c.category], locale)} · {c.packingSizes.join(' · ')} {c.packaging ?? ''}
+                        {l(INDUSTRIAL_CATEGORY_LABELS[c.category], locale)}
+                        {c.packing ? ` \u00b7 ${c.packing}` : ''}
+                        {c.container ? ` ${c.container.toLowerCase()}` : ''}
                       </p>
                     </div>
-                    {c.unknown && (
-                      <span
-                        className="pill-status"
-                        title={locale === 'th' ? 'ระบุสเปกตามคำขอ' : 'Specification confirmed on request'}
-                      >
-                        <FileQuestion className="h-3 w-3" />
-                        {locale === 'th' ? 'ตามคำขอ' : 'On request'}
-                      </span>
-                    )}
+                    <span className="shrink-0 font-mono text-micro text-ink-subtle">#{c.n}</span>
                   </div>
-                  {c.casNumber && (
-                    <div className="mt-3 flex items-center gap-2">
-                      <span className="text-caption uppercase tracking-wider text-ink-subtle">CAS</span>
-                      <span className="tnum text-caption text-ink">{c.casNumber}</span>
-                    </div>
-                  )}
-                  {c.applications && c.applications.length > 0 && (
-                    <ul className="mt-4 flex flex-wrap gap-1.5">
-                      {c.applications.map((a, i) => (
-                        <li key={i} className="pill-tag-soft">{l(a, locale)}</li>
-                      ))}
-                    </ul>
-                  )}
+
+                  <dl className="mt-4 space-y-1.5">
+                    {c.grade && (
+                      <div className="flex gap-2">
+                        <dt className="w-16 shrink-0 text-caption uppercase tracking-wider text-ink-subtle">
+                          {locale === 'th' ? 'เกรด' : 'Grade'}
+                        </dt>
+                        <dd className="text-body-sm text-ink">{c.grade}</dd>
+                      </div>
+                    )}
+                    {c.origin && (
+                      <div className="flex gap-2">
+                        <dt className="w-16 shrink-0 text-caption uppercase tracking-wider text-ink-subtle">
+                          {locale === 'th' ? 'แหล่ง' : 'Origin'}
+                        </dt>
+                        <dd className="text-body-sm text-ink">{l(c.origin, locale)}</dd>
+                      </div>
+                    )}
+                  </dl>
+
                   <Link
                     to="/quote"
                     className="mt-auto pt-6 inline-flex items-center gap-1 text-body-sm font-medium text-primary"
@@ -201,31 +204,28 @@ export default function IndustrialChemicalsPage() {
               <table className="w-full text-left chem-table">
                 <thead>
                   <tr>
-                    <th className="table-cell-header">Name</th>
+                    <th className="table-cell-header">#</th>
+                    <th className="table-cell-header">Product</th>
                     <th className="table-cell-header">Category</th>
-                    <th className="table-cell-header">CAS</th>
+                    <th className="table-cell-header">Grade</th>
+                    <th className="table-cell-header">Origin</th>
                     <th className="table-cell-header">Packing</th>
-                    <th className="table-cell-header">Status</th>
                   </tr>
                 </thead>
                 <tbody className="tnum">
                   {filtered.map((c) => (
                     <tr key={c.id} className="table-row">
-                      <td className="table-cell-body font-medium text-ink" data-label="Name">
+                      <td className="table-cell-body font-mono text-ink-subtle" data-label="#">{c.n}</td>
+                      <td className="table-cell-body font-medium text-ink" data-label="Product">
                         {l(c.name, locale)}
-                        {c.unknown && <span className="ml-2 pill-status">{locale === 'th' ? 'ตามคำขอ' : 'On request'}</span>}
                       </td>
                       <td className="table-cell-body" data-label="Category">
                         {l(INDUSTRIAL_CATEGORY_LABELS[c.category], locale)}
                       </td>
-                      <td className="table-cell-body" data-label="CAS">{c.casNumber ?? '—'}</td>
+                      <td className="table-cell-body" data-label="Grade">{c.grade ?? '\u2014'}</td>
+                      <td className="table-cell-body" data-label="Origin">{c.origin ? l(c.origin, locale) : '\u2014'}</td>
                       <td className="table-cell-body" data-label="Packing">
-                        {c.packingSizes.join(' · ')} {c.packaging ? `· ${c.packaging}` : ''}
-                      </td>
-                      <td className="table-cell-body" data-label="Status">
-                        <span className={c.unknown ? 'pill-status' : 'pill-status success'}>
-                          {c.unknown ? (locale === 'th' ? 'ตามคำขอ' : 'On request') : (locale === 'th' ? 'พร้อมใช้งาน' : 'Available')}
-                        </span>
+                        {[c.packing, c.container].filter(Boolean).join(' \u00b7 ') || '\u2014'}
                       </td>
                     </tr>
                   ))}
@@ -236,8 +236,8 @@ export default function IndustrialChemicalsPage() {
 
           <p className="mt-6 text-caption text-ink-subtle">
             {locale === 'th'
-              ? 'สินค้าที่ระบุ "ตามคำขอ" ทีมงานของเราจะยืนยันสเปกและราคาให้เมื่อคุณติดต่อขอใบเสนอราคา'
-              : 'Items marked "On request" — our team confirms exact specification and pricing when you request a quote.'}
+              ? 'หมวดหมู่จัดไว้เพื่อการค้นหา แคตตาล็อกต้นฉบับเรียงตามตัวอักษร สเปกและราคาที่แน่นอนยืนยันเมื่อสอบถาม'
+              : 'Categories are assigned for navigation; the source catalogue lists products alphabetically. Exact specification and pricing are confirmed on enquiry.'}
           </p>
 
           {/* Inline 'request the full catalog' call to action */}
