@@ -642,8 +642,7 @@ export const solutions: Solution[] = [
   {
     slug: 'fine-bubble-diffusers',
     title: { en: 'Fine Bubble Diffusers', th: 'หัวพ่นฟองละเอียด' },
-    category: 'diffusers', icon: 'CircleDot', hero: '/media/sourced/photo-1788195785911-c5cc921484af.jpg',
-    gallery: ['/media/sourced/photo-1788195785911-c5cc921484af.jpg'],
+    category: 'diffusers', icon: 'CircleDot',
     tagline: {
       en: 'High-efficiency fine-bubble disc and tube diffusers for aeration basins.',
       th: 'หัวพ่นฟองละเอียดแบบจานและแบบท่อประสิทธิภาพสูงสำหรับบ่อเติมอากาศ',
@@ -657,6 +656,13 @@ export const solutions: Solution[] = [
       { en: 'Low pressure drop', th: 'ความดันตกต่ำ' },
       { en: 'Anti-fouling membrane', th: 'เมมเบรนป้องกันการอุดตัน' },
       { en: 'EPDM / silicone options', th: 'มีตัวเลือก EPDM / ซิลิโคน' },
+    ],
+    process: [
+      { label: { en: 'Blower', th: 'เครื่องเป่าอากาศ' }, detail: { en: 'Supplies low-pressure process air', th: 'จ่ายอากาศแรงดันต่ำเข้าสู่ระบบ' } },
+      { label: { en: 'Air header and drop pipes', th: 'ท่อเมนและท่อลง' }, detail: { en: 'Distributes air across the basin', th: 'กระจายอากาศทั่วบ่อ' } },
+      { label: { en: 'Diffuser grid', th: 'ชุดหัวจ่ายอากาศ' }, detail: { en: 'EPDM, PU or silicone membranes, disc or tube', th: 'เมมเบรน EPDM พียู หรือซิลิโคน แบบจานหรือแบบท่อ' } },
+      { label: { en: 'Fine bubble release', th: 'ปล่อยฟองอากาศละเอียด' }, detail: { en: 'Small bubbles maximise surface area for oxygen transfer', th: 'ฟองขนาดเล็กเพิ่มพื้นที่ผิวสำหรับการถ่ายเทออกซิเจน' } },
+      { label: { en: 'Oxygen transfer', th: 'การถ่ายเทออกซิเจน' }, detail: { en: 'High SOTE sustains the biological process', th: 'ค่า SOTE สูงช่วยรักษากระบวนการทางชีวภาพ' } },
     ],
     applications: [
       { en: 'Aeration basins', th: 'บ่อเติมอากาศ' },
@@ -672,8 +678,7 @@ export const solutions: Solution[] = [
   {
     slug: 'coarse-bubble-diffusers',
     title: { en: 'Coarse Bubble Diffusers', th: 'หัวพ่นฟองหยาบ' },
-    category: 'diffusers', icon: 'Circle', hero: '/media/sourced/photo-1757870049839-63b9961457fa.jpg',
-    gallery: ['/media/sourced/photo-1757870049839-63b9961457fa.jpg'],
+    category: 'diffusers', icon: 'Circle',
     tagline: {
       en: 'Robust coarse-bubble diffusers for mixing and high-solids aeration.',
       th: 'หัวพ่นฟองหยาบทนทานสำหรับกวนผสมและเติมอากาศในน้ำที่มีของแข็งสูง',
@@ -687,6 +692,12 @@ export const solutions: Solution[] = [
       { en: 'Handles high solids', th: 'รองรับของแข็งสูง' },
       { en: 'Ideal for mixing', th: 'เหมาะกับการกวนผสม' },
       { en: 'Lower cost', th: 'ค่าใช้จ่ายต่ำกว่า' },
+    ],
+    process: [
+      { label: { en: 'Blower', th: 'เครื่องเป่าอากาศ' }, detail: { en: 'Supplies process air', th: 'จ่ายอากาศเข้าสู่ระบบ' } },
+      { label: { en: 'Header on CPVC, SS, VC or ABS', th: 'ท่อเมน CPVC, SS, VC หรือ ABS' }, detail: { en: 'Available in 1 inch and 2 inch', th: 'มีขนาด 1 นิ้ว และ 2 นิ้ว' } },
+      { label: { en: 'Coarse bubble diffusers', th: 'หัวจ่ายฟองอากาศหยาบ' }, detail: { en: 'Non-clogging, suited to heavy or abrasive duty', th: 'ไม่อุดตัน เหมาะกับงานหนักหรือมีสารขัดสี' } },
+      { label: { en: 'Mixing and agitation', th: 'ผสมและกวน' }, detail: { en: 'Large bubbles drive circulation where mixing matters more than transfer efficiency', th: 'ฟองขนาดใหญ่สร้างการหมุนเวียน เหมาะเมื่อการผสมสำคัญกว่าประสิทธิภาพการถ่ายเทออกซิเจน' } },
     ],
     applications: [
       { en: 'Equalisation tanks', th: 'ถังปรับสมดุล' },
@@ -894,8 +905,7 @@ export const solutions: Solution[] = [
   {
     slug: 'multi-screw-press',
     title: { en: 'Multi Screw Press', th: 'เครื่องอัดสกรูหลายแกน' },
-    category: 'separation', icon: 'Cylinder', hero: '/media/sourced/photo-1696863033198-d7547080c2a0.jpg',
-    gallery: ['/media/sourced/photo-1696863033198-d7547080c2a0.jpg'],
+    category: 'separation', icon: 'Cylinder',
     tagline: {
       en: 'Multi-screw presses — higher cake solids at lower energy.',
       th: 'เครื่องอัดสกรูหลายแกน — เค้กแห้งกว่า พลังงานต่ำกว่า',
@@ -909,6 +919,14 @@ export const solutions: Solution[] = [
       { en: 'No sludge thickener required', th: 'ไม่ต้องใช้ถังเพิ่มความเข้มข้น' },
       { en: 'Automatic continuous operation', th: 'ทำงานต่อเนื่องอัตโนมัติ' },
       { en: 'Self-cleaning, low maintenance', th: 'ทำความสะอาดตัวเอง บำรุงรักษาน้อย' },
+    ],
+    /** Dewatering chain as described on multi-screw-press.php. */
+    process: [
+      { label: { en: 'Metering tank', th: 'ถังจ่ายปริมาณ' }, detail: { en: 'Feeds sludge at a controlled rate', th: 'ป้อนสลัดจ์ในอัตราที่ควบคุมได้' } },
+      { label: { en: 'Flocculation mixing tank', th: 'ถังผสมสารจับตะกอน' }, detail: { en: 'Polymer dosing and floc formation', th: 'จ่ายโพลิเมอร์และก่อตัวเป็นฟล็อก' } },
+      { label: { en: 'Dewatering drum', th: 'ถังรีดน้ำ' }, detail: { en: 'Fixed and moving rings self-clean the screen', th: 'วงแหวนคงที่และเคลื่อนที่ทำความสะอาดตะแกรงในตัว' } },
+      { label: { en: 'Progressive screw extrusion', th: 'อัดรีดด้วยสกรูแบบต่อเนื่อง' }, detail: { en: 'Pitch reduces along the shaft so pressure rises', th: 'ระยะเกลียวลดลงตามแกน ทำให้แรงดันเพิ่มขึ้น' } },
+      { label: { en: 'Cake discharge', th: 'ระบายเค้ก' }, detail: { en: 'Dewatered cake leaves at the discharge port', th: 'เค้กที่รีดน้ำแล้วออกทางช่องระบาย' } },
     ],
     applications: [
       { en: 'Petrochemical refineries', th: 'โรงกลั่นปิโตรเคมี' },
@@ -950,8 +968,7 @@ export const solutions: Solution[] = [
   {
     slug: 'online-robotic-sludge-removal-systems',
     title: { en: 'Online Robotic Sludge Removal Systems', th: 'ระบบหุ่นยนต์กำจัดสลัดจ์ออนไลน์' },
-    category: 'sludge', icon: 'Bot', hero: '/media/sourced/photo-1786532852011-443cba5dc9fe.jpg',
-    gallery: ['/media/sourced/photo-1786532852011-443cba5dc9fe.jpg'],
+    category: 'sludge', icon: 'Bot',
     /** Placeholder-grade: no real company/jobsite photography exists yet for this flagship service (confirmed on both legacy and new sites). Showing the real operating environment (refinery tanks) honestly rather than a misleading generic "robot" stock photo. Swap for real installation photos when available. */
     tagline: {
       en: 'Our own robots — removing sludge without shutting down your facility.',
@@ -966,6 +983,14 @@ export const solutions: Solution[] = [
       { en: 'Works submerged & in explosive atmospheres', th: 'ทำงานใต้น้ำและในบรรยากาศระเบิดได้' },
       { en: 'Remote operation — operators stay safe', th: 'ควบคุมระยะไกล ผู้ปฏิบัติงานปลอดภัย' },
       { en: 'Dry cake + water recycled back', th: 'เค้กแห้งและนำน้ำกลับมาใช้' },
+    ],
+    /** Sequence as described on online-robotic-sludge-removal-systems.php. */
+    process: [
+      { label: { en: 'Deploy without shutdown', th: 'ติดตั้งโดยไม่หยุดเดินระบบ' }, detail: { en: 'The unit enters the structure while it stays in service', th: 'นำหุ่นยนต์เข้าโครงสร้างขณะยังเดินระบบอยู่' } },
+      { label: { en: 'Hydraulic operation', th: 'ควบคุมด้วยระบบไฮดรอลิก' }, detail: { en: 'Works fully submerged or in flammable atmospheres', th: 'ทำงานใต้น้ำหรือในบรรยากาศไวไฟได้' } },
+      { label: { en: 'Navigate the structure', th: 'เคลื่อนที่ในโครงสร้าง' }, detail: { en: 'Non-electric proximity sensors steer around support columns unseen by the operator', th: 'เซ็นเซอร์ตรวจจับแบบไม่ใช้ไฟฟ้าช่วยหลบเสาค้ำที่ผู้ควบคุมมองไม่เห็น' } },
+      { label: { en: 'Pump the sludge', th: 'สูบสลัดจ์' }, detail: { en: 'Propulsion and pump adapt to changes in sludge viscosity', th: 'ระบบขับเคลื่อนและปั๊มปรับตามความหนืดของสลัดจ์ที่เปลี่ยนไป' } },
+      { label: { en: 'Dewater and recycle', th: 'รีดน้ำและหมุนเวียนกลับ' }, detail: { en: 'Dry cake for disposal; water returns to source, so there are no water losses', th: 'ได้เค้กแห้งสำหรับกำจัด น้ำกลับคืนสู่แหล่งเดิม จึงไม่มีการสูญเสียน้ำ' } },
     ],
     applications: [
       { en: 'Refineries', th: 'โรงกลั่น' },

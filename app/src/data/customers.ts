@@ -7,6 +7,15 @@
  * customers safe for the homepage trust strip.
  * `public` is preserved from the legacy file; the UI agent can show/hide
  * based on it.
+ *
+ * Provenance, verified against the PDF:
+ *  - `name` and `products` ARE printed on the reference sheet. Its two
+ *    columns are "Customer Name" and "Product Supplying", and all 22 rows
+ *    match.
+ *  - `vertical` is NOT. The sheet carries no industry column; verticals are
+ *    inferred from company names (Modern Dyestuff -> textiles & dyeing) so
+ *    the Industries page can group them. Treat as editorial, not as a
+ *    sourced claim, and correct freely if the business says otherwise.
  */
 
 import type { Bilingual } from './services'
