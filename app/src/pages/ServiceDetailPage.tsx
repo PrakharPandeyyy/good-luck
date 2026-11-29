@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, AlertTriangle, ArrowLeft, ImageIcon } from 'l
 import SEO from '@/components/SEO'
 import Img from '@/components/Img'
 import ProcessFlow from '@/components/ProcessFlow'
+import ModelTable from '@/components/ModelTable'
 import { useLanguage } from '@/i18n/LanguageContext'
 import {
   ALL_CATEGORIES, getSolutionBySlug, getSolutionsByCategory, CATEGORY_LABELS, type Solution,
@@ -226,6 +227,21 @@ export default function ServiceDetailPage() {
           </aside>
         </div>
       </section>
+
+      {/* Model range — only where a real range exists */}
+      {solution.models && solution.models.length > 0 && (
+        <section className="bg-canvas-soft section-y">
+          <div className="container-mx">
+            <div className="mb-8 max-w-2xl">
+              <p className="eyebrow mb-3">{locale === 'th' ? 'ช่วงรุ่น' : 'Model range'}</p>
+              <h2 className="text-display-md text-ink sm:text-display-lg">
+                {locale === 'th' ? 'เลือกรุ่นตามภาระงาน' : 'Select by duty'}
+              </h2>
+            </div>
+            <ModelTable series={solution.models} />
+          </div>
+        </section>
+      )}
 
       {/* Technical specifications — always rendered */}
       <section className="bg-canvas section-y">

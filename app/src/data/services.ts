@@ -46,6 +46,14 @@ export interface ProcessStage {
   detail?: Bilingual
 }
 
+/** A selectable product range, rendered by <ModelTable>. */
+export interface ModelSeries {
+  name: Bilingual
+  constants?: { label: Bilingual; value: string }[]
+  columns: Bilingual[]
+  rows: string[][]
+}
+
 export interface Solution {
   slug: string
   title: Bilingual
@@ -60,6 +68,8 @@ export interface Solution {
   applications: Bilingual[]
   /** Treatment train, drawn as a diagram instead of a stock photo. */
   process?: ProcessStage[]
+  /** Selectable model range, so a buyer can quote a designation. */
+  models?: ModelSeries[]
   /** Third-party reference installations — must be rendered with attribution. */
   referenceResults?: ReferenceResults
   legacyPath?: string
@@ -747,6 +757,110 @@ export const solutions: Solution[] = [
       { label: { en: 'Capacity', th: 'กำลังการผลิต' }, value: '0.5 – 55 m³/h' },
       { label: { en: 'Motor', th: 'มอเตอร์' }, value: '5 – 110 kW' },
       { label: { en: 'Cake dryness', th: 'ความแห้งของเค้ก' }, value: 'up to ~20%' },
+    ],
+    models: [
+      {
+        name: { en: 'W Series — waste water', th: 'ซีรีส์ W — น้ำเสีย' },
+        columns: [
+          { en: 'Model', th: 'รุ่น' },
+          { en: 'Bowl dia.', th: 'เส้นผ่านศูนย์กลางโบลว์' },
+          { en: 'Feed capacity', th: 'อัตราป้อน' },
+          { en: 'Power (HP)', th: 'กำลัง (HP)' },
+          { en: 'Power (kW)', th: 'กำลัง (kW)' },
+        ],
+        rows: [
+          ['ST-200W', '8"',  '0.5 – 1.5 m³/h', '10',  '7.5'],
+          ['ST-300W', '12"', '3 – 5 m³/h',     '25',  '18.5'],
+          ['ST-360W', '14"', '6 – 12 m³/h',    '40',  '30'],
+          ['ST-400W', '16"', '12 – 17 m³/h',   '50',  '40'],
+          ['ST-460W', '18"', '15 – 20 m³/h',   '60',  '45'],
+          ['ST-500W', '20"', '18 – 24 m³/h',   '75',  '55'],
+          ['ST-600W', '24"', '20 – 30 m³/h',   '75',  '55'],
+          ['ST-660W', '26"', '28 – 36 m³/h',   '100', '75'],
+          ['ST-700W', '28"', '35 – 45 m³/h',   '125', '90'],
+        ],
+        constants: [
+          { label: { en: 'Phase', th: 'เฟส' }, value: '2 phase' },
+          { label: { en: 'Cake dryness', th: 'ความแห้งของเค้ก' }, value: 'up to 20%, depending on process application' },
+          { label: { en: 'Solid density', th: 'ความหนาแน่นของแข็ง' }, value: '1.2 kg/dm³' },
+          { label: { en: 'Machine type', th: 'ประเภทเครื่อง' }, value: 'auto or manual' },
+        ],
+      },
+      {
+        name: { en: 'MD Series — drilling muds & mining', th: 'ซีรีส์ MD — น้ำโคลนขุดเจาะและเหมืองแร่' },
+        columns: [
+          { en: 'Model', th: 'รุ่น' },
+          { en: 'Bowl dia.', th: 'เส้นผ่านศูนย์กลางโบลว์' },
+          { en: 'Feed capacity', th: 'อัตราป้อน' },
+          { en: 'Power (HP)', th: 'กำลัง (HP)' },
+          { en: 'Power (kW)', th: 'กำลัง (kW)' },
+        ],
+        rows: [
+          ['ST-405', '16"', '12 – 17 m³/h', '50',  '40'],
+          ['ST-460', '18"', '15 – 20 m³/h', '60',  '45'],
+          ['ST-505', '20"', '18 – 24 m³/h', '75',  '55'],
+          ['MD-605', '24"', '20 – 30 m³/h', '75',  '55'],
+          ['MD-660', '26"', '28 – 36 m³/h', '100', '75'],
+          ['MD-710', '28"', '35 – 45 m³/h', '125', '90'],
+          ['MD-810', '32"', '45 – 55 m³/h', '150', '110'],
+        ],
+        constants: [
+          { label: { en: 'Cake dryness', th: 'ความแห้งของเค้ก' }, value: 'up to 20%, depending on process application' },
+          { label: { en: 'Solid density', th: 'ความหนาแน่นของแข็ง' }, value: '1.2 kg/dm³' },
+          { label: { en: 'Machine type', th: 'ประเภทเครื่อง' }, value: 'auto or manual' },
+        ],
+      },
+      {
+        name: { en: 'CP Series — oil industries', th: 'ซีรีส์ CP — อุตสาหกรรมน้ำมัน' },
+        columns: [
+          { en: 'Model', th: 'รุ่น' },
+          { en: 'Bowl dia.', th: 'เส้นผ่านศูนย์กลางโบลว์' },
+          { en: 'Feed capacity', th: 'อัตราป้อน' },
+          { en: 'Power (HP)', th: 'กำลัง (HP)' },
+          { en: 'Power (kW)', th: 'กำลัง (kW)' },
+        ],
+        rows: [
+          ['ST-205-CP', '8"',  '0.5 – 1.5 m³/h', '10', '7.5'],
+          ['ST-305-CP', '12"', '3 – 5 m³/h',     '25', '18.5'],
+          ['ST-360-CP', '14"', '6 – 12 m³/h',    '40', '30'],
+          ['ST-405-CP', '16"', '12 – 17 m³/h',   '50', '40'],
+          ['ST-460-CP', '18"', '15 – 20 m³/h',   '60', '45'],
+          ['ST-505-CP', '20"', '18 – 24 m³/h',   '75', '55'],
+        ],
+        constants: [
+          { label: { en: 'Phase', th: 'เฟส' }, value: '2 phase' },
+          { label: { en: 'Cake dryness', th: 'ความแห้งของเค้ก' }, value: 'up to 20%, depending on process application' },
+          { label: { en: 'Solid density', th: 'ความหนาแน่นของแข็ง' }, value: '1.2 kg/dm³' },
+        ],
+      },
+      {
+        name: { en: 'FOOD Series — food industries', th: 'ซีรีส์ FOOD — อุตสาหกรรมอาหาร' },
+        columns: [
+          { en: 'Model', th: 'รุ่น' },
+          { en: 'Bowl dia.', th: 'เส้นผ่านศูนย์กลางโบลว์' },
+          { en: 'Feed capacity', th: 'อัตราป้อน' },
+          { en: 'Power (HP)', th: 'กำลัง (HP)' },
+          { en: 'Power (kW)', th: 'กำลัง (kW)' },
+        ],
+        rows: [
+          ['ST-152-F', '6"',  '0.5 – 1 m³/h',   '7.5', '—'],
+          ['ST-205-F', '8"',  '0.5 – 1.5 m³/h', '10',  '7.5'],
+          ['ST-305-F', '12"', '3 – 5 m³/h',     '25',  '18.5'],
+          ['ST-360-F', '14"', '6 – 12 m³/h',    '40',  '30'],
+          ['ST-405-F', '16"', '12 – 17 m³/h',   '50',  '40'],
+        ],
+        constants: [
+          { label: { en: 'Phase', th: 'เฟส' }, value: '2 phase' },
+          { label: { en: 'Cake dryness', th: 'ความแห้งของเค้ก' }, value: 'up to 20%, depending on process application' },
+          { label: { en: 'Solid density', th: 'ความหนาแน่นของแข็ง' }, value: '1.2 kg/dm³' },
+        ],
+      },
+    ],
+    process: [
+      { label: { en: 'Inlet zone', th: 'โซนป้อนเข้า' }, detail: { en: 'Accelerates the feed slurry to bowl speed while keeping degradation of feed solids to a minimum', th: 'เร่งสลัดจ์ป้อนให้ถึงความเร็วโบลว์ โดยลดการแตกตัวของของแข็งให้น้อยที่สุด' } },
+      { label: { en: 'Screw conveyor', th: 'สกรูลำเลียง' }, detail: { en: 'Flight pitch, lead angle and differential speed matched to the process', th: 'ระยะพิทช์ มุมเกลียว และความเร็วต่างสัมพันธ์ ออกแบบตามกระบวนการ' } },
+      { label: { en: 'Solids discharge', th: 'ทางออกของแข็ง' }, detail: { en: 'Cake can range from dry powder to paste; erosion-prone parts are replaceable on site', th: 'เค้กมีได้ตั้งแต่ผงแห้งจนถึงเนื้อข้น ชิ้นส่วนที่สึกหรอเปลี่ยนได้หน้างาน' } },
+      { label: { en: 'Liquid discharge', th: 'ทางออกของเหลว' }, detail: { en: 'Two-phase level set by dam plates; three-phase discharges each phase into separate baffled compartments', th: 'แบบสองเฟสควบคุมระดับด้วยแผ่นเขื่อน แบบสามเฟสแยกแต่ละเฟสลงช่องที่กั้นไว้' } },
     ],
     legacyPath: 'decanter-centrifuges.php',
   },
