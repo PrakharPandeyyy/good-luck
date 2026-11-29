@@ -47,7 +47,9 @@
   body {
     background-color: var(--canvas);
     color: var(--ink);
-    font-family: 'Inter', 'Inter var', system-ui, -apple-system, sans-serif;
+    /* Plex Sans Thai is listed before the Latin family so Thai glyphs resolve
+       to a matched face instead of a system fallback. */
+    font-family: 'IBM Plex Sans', 'IBM Plex Sans Thai', system-ui, -apple-system, sans-serif;
     font-feature-settings: 'ss01' 1, 'cv11' 1;
   }
 
@@ -305,10 +307,14 @@
   .section-y-sm { @apply py-8 sm:py-12 lg:py-16; }
 }
 
-/* === Thai letter-spacing fix ============================================== */
-/* Inter renders Thai vowels tightly under -0.01em; reset for lang="th"     */
+/* === Thai typography ====================================================== */
+/* Previously a corrective hack: Inter has no Thai, so the system fallback
+   rendered vowels tightly under negative tracking. IBM Plex Sans Thai is a
+   matched companion face, so only the display tracking needs neutralising —
+   Thai has no uppercase and does not take Latin's tight display spacing. */
 html[lang='th'] h1, html[lang='th'] h2, html[lang='th'] h3 {
   letter-spacing: 0;
+  line-height: 1.45;
 }
 
 /* === Industrial-chemicals table → card responsive switch =================== */

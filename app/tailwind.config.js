@@ -63,15 +63,20 @@ export default {
         'level-3': '0 12px 32px rgba(11,37,69,0.10)',
       },
       fontFamily: {
-        sans: ['Inter', 'Inter var', "'Helvetica Neue'", 'system-ui', '-apple-system', 'sans-serif'],
-        mono: ['"JetBrains Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
+        sans: ['"IBM Plex Sans"', '"IBM Plex Sans Thai"', 'system-ui', '-apple-system', 'sans-serif'],
+        mono: ['"IBM Plex Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       fontSize: {
-        'display-xl':  ['48px', { lineHeight: '52px', letterSpacing: '-1.2px', fontWeight: '600' }],
-        'display-lg':  ['36px', { lineHeight: '40px', letterSpacing: '-0.8px', fontWeight: '600' }],
-        'display-md':  ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
-        'heading-lg':  ['22px', { lineHeight: '28px', letterSpacing: '-0.3px', fontWeight: '500' }],
-        'heading-md':  ['18px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        // Steps were 48/36/28/22/18 — ratios of 1.33, 1.29, 1.27, 1.22. Too
+        // even to establish hierarchy, so every heading carried similar weight
+        // and the page relied on boxes to separate ideas instead of type.
+        // Widened at the top (1.47, 1.46) and tightened lower down, so a
+        // headline is a genuine event and body copy packs in densely.
+        'display-xl':  ['56px', { lineHeight: '58px', letterSpacing: '-1.6px', fontWeight: '600' }],
+        'display-lg':  ['38px', { lineHeight: '44px', letterSpacing: '-0.9px', fontWeight: '600' }],
+        'display-md':  ['26px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'heading-lg':  ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'heading-md':  ['17px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
         'body-lg':     ['17px', { lineHeight: '26px', fontWeight: '400' }],
         'body':        ['15px', { lineHeight: '24px', fontWeight: '400' }],
         'body-sm':     ['13px', { lineHeight: '20px', fontWeight: '400' }],

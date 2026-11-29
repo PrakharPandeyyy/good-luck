@@ -78,7 +78,10 @@ export default function ModelTable({ series, caption }: Props) {
                 {row.map((cell, j) => (
                   <td
                     key={j}
-                    className={`table-cell-body whitespace-nowrap ${j === 0 ? 'font-medium text-ink' : ''}`}
+                    // Model designations and numerals set in Plex Mono: these
+                    // are identifiers a buyer transcribes into an enquiry, and
+                    // a mono makes them unambiguous and scannable down a column.
+                    className={`table-cell-body whitespace-nowrap ${j === 0 ? 'font-mono font-medium text-ink' : 'font-mono'}`}
                     data-label={l(s.columns[j] ?? { en: '', th: '' }, locale)}
                   >
                     {cell}
