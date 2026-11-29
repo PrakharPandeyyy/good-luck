@@ -1,13 +1,13 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
-  ArrowRight, CheckCircle2, FlaskConical, Microscope, Gauge, Headphones, Settings2,
-  Leaf, Bot, Layers, ShieldCheck, ChevronRight, Beaker, Disc3,
+  ArrowRight, CheckCircle2, FlaskConical, Microscope, Bot, ShieldCheck, ChevronRight, Beaker, Disc3,
   Waves, Filter, CircleDot, Fan,
 } from 'lucide-react'
 import SEO from '@/components/SEO'
 import Img from '@/components/Img'
 import HeroVideo from '@/components/HeroVideo'
+import ProcessFlow from '@/components/ProcessFlow'
 import MarqueeStrip from '@/components/MarqueeStrip'
 import { AUTHORIZED_PARTNERS } from '@/components/PartnerLogos'
 import AnimatedCounter from '@/components/AnimatedCounter'
@@ -27,14 +27,54 @@ const TRUST_STATS = [
   { value: 'NSF', label: { en: 'Acceptable product lines', th: 'ผลิตภัณฑ์ที่สอดคล้องข้อกำหนด NSF' } },
 ]
 
-const WHY_US = [
-  { Icon: Layers,        title: { en: 'Single-source capability',      th: 'ศูนย์บริการครบวงจร' }, body: { en: 'Chemicals, equipment, plants, separation systems and technical services from one accountable team.', th: 'สารเคมี อุปกรณ์ โรงงาน ระบบแยก และบริการทางเทคนิค จากทีมเดียว' } },
-  { Icon: FlaskConical,  title: { en: 'In-house analytical lab',       th: 'ห้องปฏิบัติการภายใน' }, body: { en: 'Water analysis, ion chromatography, microbiological research, membrane autopsy, deposit and resin analysis in Bangkok.', th: 'วิเคราะห์น้ำ โครมาโทกราฟีไอออนิกส์ วิจัยจุลินทรีย์ ชันสูตรเมมเบรน วิเคราะห์คราบและเรซิน ในกรุงเทพฯ' } },
-  { Icon: Gauge,         title: { en: 'Programs built from data',      th: 'โปรแกรมจากข้อมูลจริง' }, body: { en: 'Raw-water survey, recovery target, operating conditions and environmental limits shape every recommendation.', th: 'การสำรวจน้ำดิบ เป้าการนำกลับมาใช้ สภาพการทำงาน และข้อจำกัดด้านสิ่งแวดล้อม' } },
-  { Icon: Headphones,    title: { en: 'Responsive technical support', th: 'ซัพพอร์ตทางเทคนิค' }, body: { en: 'On-site quality control, start-up support, maintenance and permanent assistance after commissioning.', th: 'ควบคุมคุณภาพหน้างาน เปิดเครื่อง บำรุงรักษา และสนใจต่อเนื่องหลังส่งมอบ' } },
-  { Icon: Settings2,     title: { en: 'Operational continuity',      th: 'ความต่อเนื่องในการเดินเครื่อง' }, body: { en: 'Robotic sludge systems and retrievable equipment reduce shutdown time and confined-space exposure.', th: 'ระบบหุ่นยนต์กำจัดตะกอนและอุปกรณ์แบบดึงขึ้นได้ลดเวลาหยุดเครื่องและความเสี่ยงในพื้นที่จำกัด' } },
-  { Icon: Leaf,          title: { en: 'Water and energy efficiency',  th: 'น้ำและพลังงานอย่างมีประสิทธิภาพ' }, body: { en: 'Solutions designed to reduce consumption, enable reuse and protect equipment across its useful life.', th: 'ออกแบบเพื่อลดการใช้น้ำ ใช้ซ้ำได้ และปกป้องอุปกรณ์ตลอดอายุการใช้งาน' } },
-] as const
+/**
+ * The engagement sequence, as the company actually describes it.
+ *
+ * Sourced, not invented:
+ *  - survey inputs and the projection step come from the RO page of
+ *    "Water Treatment Chemicals_Good Luck WIC_Marketing Team.pdf" (p.5),
+ *    which specifies the system survey data format and that alternative
+ *    projections are submitted for different scenarios;
+ *  - the laboratory capabilities come from p.7 of the same document;
+ *  - start-up, validation and operator training come from services.php.
+ */
+const ENGAGEMENT = [
+  {
+    label: { en: 'Raw-water survey', th: 'สำรวจน้ำดิบ' },
+    detail: {
+      en: 'We collect raw-water analysis, your recovery or production target, what the treated water is used for, and site operating conditions.',
+      th: 'เก็บผลวิเคราะห์น้ำดิบ เป้าหมายการนำกลับมาใช้หรืออัตราการผลิต วัตถุประสงค์การใช้น้ำ และสภาพการเดินระบบหน้างาน',
+    },
+  },
+  {
+    label: { en: 'Laboratory analysis', th: 'วิเคราะห์ในห้องปฏิบัติการ' },
+    detail: {
+      en: 'Water analysis, ion chromatography, deposit determination, membrane autopsy and microbiological research in our own lab.',
+      th: 'วิเคราะห์น้ำ โครมาโทกราฟีไอออน วิเคราะห์คราบตะกรัน ชันสูตรเมมเบรน และวิจัยจุลชีววิทยา ในห้องปฏิบัติการของเราเอง',
+    },
+  },
+  {
+    label: { en: 'System projection', th: 'จัดทำแบบจำลองระบบ' },
+    detail: {
+      en: 'A projection is built from the survey data. Alternatives are submitted for different operating scenarios so the trade-offs are explicit.',
+      th: 'จัดทำแบบจำลองจากข้อมูลสำรวจ พร้อมเสนอทางเลือกสำหรับสถานการณ์เดินระบบที่ต่างกัน เพื่อให้เห็นข้อแลกเปลี่ยนชัดเจน',
+    },
+  },
+  {
+    label: { en: 'Supply and commissioning', th: 'ส่งมอบและเปิดระบบ' },
+    detail: {
+      en: 'Equipment start-up, performance validation against the projection, and training for your own operators.',
+      th: 'เปิดเดินเครื่อง ตรวจสอบสมรรถนะเทียบกับแบบจำลอง และฝึกอบรมพนักงานเดินระบบของคุณ',
+    },
+  },
+  {
+    label: { en: 'Ongoing quality control', th: 'ควบคุมคุณภาพต่อเนื่อง' },
+    detail: {
+      en: 'On-site quality control, technical advice, and continued support after handover — not a closed ticket.',
+      th: 'ควบคุมคุณภาพหน้างาน ให้คำปรึกษาทางเทคนิค และดูแลต่อเนื่องหลังส่งมอบ ไม่ใช่ปิดงานแล้วจบ',
+    },
+  },
+]
 
 export default function HomePage() {
   const { t, locale } = useLanguage()
@@ -210,33 +250,35 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Why Choose Us — animated hover cards */}
+      {/* How an engagement runs.
+          This replaced a six-card grid of abstract benefits, each fronted by a
+          lucide icon — the single most generated-looking block on the page.
+          Six equally-weighted nouns is not how any real firm differentiates.
+          What does differentiate this one is the sequence it actually follows,
+          which is documented in its own material: survey -> lab -> projection
+          -> commissioning -> ongoing QC.
+          Laid out as an editorial split rather than another centred card grid,
+          so the page's rhythm varies instead of repeating. */}
       <section className="bg-canvas section-y">
-        <div className="container-mx">
-          <div className="mb-12 max-w-2xl">
-            <p className="eyebrow mb-3">{locale === 'th' ? 'ทำไมเลือกกู๊ดลัค' : 'Why choose Good Luck'}</p>
-            <h2 className="text-display-md text-balance text-ink sm:text-display-lg lg:text-display-xl">
-              {locale === 'th' ? 'ความเชี่ยวชาญทางเทคนิค ก่อน ระหว่าง และหลังงานขาย' : 'Technical depth before, during and after the sale.'}
+        <div className="container-mx grid grid-cols-1 gap-12 lg:grid-cols-[0.85fr_1.15fr]">
+          <div className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow mb-3">{locale === 'th' ? 'วิธีการทำงานของเรา' : 'How we work'}</p>
+            <h2 className="text-display-md text-balance text-ink sm:text-display-lg">
+              {locale === 'th'
+                ? 'ทุกโปรแกรมเริ่มจากน้ำของคุณ ไม่ใช่จากแคตตาล็อกของเรา'
+                : 'Every program starts with your water, not our catalogue.'}
             </h2>
+            <p className="mt-5 text-body-lg text-ink-muted">
+              {locale === 'th'
+                ? 'เราไม่เสนอสูตรสำเร็จ แต่ออกแบบจากผลวิเคราะห์น้ำดิบ เป้าหมายการนำน้ำกลับมาใช้ และสภาพการเดินระบบจริงของคุณ'
+                : 'We do not quote from a shelf. Dosing, equipment and recovery targets are designed from your raw-water analysis and the way your plant actually runs.'}
+            </p>
           </div>
 
-          <ul className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {WHY_US.map(({ Icon, body }, index) => (
-              <motion.li
-                key={index}
-                initial={{ opacity: 1, y: 14 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-40px' }}
-                transition={{ duration: 0.4, delay: index * 0.04 }}
-                whileHover={{ y: -4 }}
-                className="card-feature flex h-full flex-col shadow-level-1 hover:shadow-level-2"
-              >
-                <span className="icon-tile-10"><Icon className="h-5 w-5" /></span>
-                <h3 className="mt-5 text-heading-md text-ink">{(WHY_US[index]!.title as Record<'en' | 'th', string>)[locale]}</h3>
-                <p className="mt-2 text-body text-ink-muted">{(body as Record<'en' | 'th', string>)[locale]}</p>
-              </motion.li>
-            ))}
-          </ul>
+          <ProcessFlow
+            stages={ENGAGEMENT}
+            caption={{ en: 'From first enquiry to ongoing support', th: 'ตั้งแต่สอบถามครั้งแรกจนถึงการดูแลต่อเนื่อง' }}
+          />
         </div>
       </section>
 
