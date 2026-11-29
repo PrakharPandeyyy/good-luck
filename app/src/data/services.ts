@@ -261,8 +261,8 @@ export const solutions: Solution[] = [
   {
     slug: 'demineralization-plant',
     title: { en: 'Demineralization Plant', th: 'โรงงานดีมิเนอรัลไลเซชัน' },
-    category: 'plants', icon: 'TestTube', hero: 'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'plants', icon: 'TestTube', hero: '/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg',
+    gallery: ['/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg'],
     tagline: {
       en: 'Two-bed and mixed-bed DM plants for high-purity water.',
       th: 'โรงงาน DM แบบสองเบดและมิกซ์เบดสำหรับน้ำบริสุทธิ์สูง',
@@ -292,8 +292,8 @@ export const solutions: Solution[] = [
   {
     slug: 'softener-resin',
     title: { en: 'Softener Plant', th: 'เครื่องทำน้ำอ่อน' },
-    category: 'plants', icon: 'Layers', hero: 'https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75'],
+    category: 'plants', icon: 'Layers', hero: '/media/sourced/photo-1674578745937-c73f81bdda07.jpg',
+    gallery: ['/media/sourced/photo-1674578745937-c73f81bdda07.jpg'],
     tagline: {
       en: 'Industrial water softeners with compact down-flow design.',
       th: 'เครื่องทำน้ำอ่อนอุตสาหกรรม — แบบคู่ สาม และต่อเนื่อง',
@@ -323,8 +323,8 @@ export const solutions: Solution[] = [
   {
     slug: 'activated-carbon-filter',
     title: { en: 'Activated Carbon Filter', th: 'เครื่องกรองคาร์บอน' },
-    category: 'plants', icon: 'Wind', hero: 'https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1774789599304-cca1e1ffbb95?auto=format&fit=crop&w=1200&q=75'],
+    category: 'plants', icon: 'Wind', hero: '/media/sourced/photo-1774789599304-cca1e1ffbb95.jpg',
+    gallery: ['/media/sourced/photo-1774789599304-cca1e1ffbb95.jpg'],
     tagline: {
       en: 'Vessel-grade ACF for chlorine, organics, and odour removal.',
       th: 'ถังกรองคาร์บอนเกรดอุตสาหกรรมสำหรับกำจัดคลอรีน สารอินทรีย์ และกลิ่น',
@@ -350,8 +350,8 @@ export const solutions: Solution[] = [
   {
     slug: 'sand-filter',
     title: { en: 'Sand Filter', th: 'เครื่องกรองทราย' },
-    category: 'plants', icon: 'Sandwich', hero: 'https://images.unsplash.com/photo-1533077162801-86490c593afb?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1533077162801-86490c593afb?auto=format&fit=crop&w=1200&q=75'],
+    category: 'plants', icon: 'Sandwich', hero: '/media/sourced/photo-1533077162801-86490c593afb.jpg',
+    gallery: ['/media/sourced/photo-1533077162801-86490c593afb.jpg'],
     tagline: {
       en: 'Multi-media sand filters for raw-water clarification and turbidity reduction.',
       th: 'เครื่องกรองทรายหลายชั้นสำหรับทำน้ำใสและลดความขุ่น',
@@ -379,8 +379,8 @@ export const solutions: Solution[] = [
   {
     slug: 'dual-media-filter',
     title: { en: 'Dual Media Filter', th: 'เครื่องกรองสองสื่อ' },
-    category: 'plants', icon: 'LayoutGrid', hero: 'https://images.unsplash.com/photo-1771273954407-05345d61543e?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1771273954407-05345d61543e?auto=format&fit=crop&w=1200&q=75'],
+    category: 'plants', icon: 'LayoutGrid', hero: '/media/sourced/photo-1771273954407-05345d61543e.jpg',
+    gallery: ['/media/sourced/photo-1771273954407-05345d61543e.jpg'],
     tagline: {
       en: 'Anthracite + sand dual-media filters for higher solids capacity.',
       th: 'เครื่องกรองสองสื่อ (แอนทราไซต์ + ทราย) เพื่อรองรับของแข็งสูง',
@@ -525,8 +525,8 @@ export const solutions: Solution[] = [
   {
     slug: 'automatic-backwash-filters',
     title: { en: 'Automatic Backwash Filters', th: 'เครื่องกรองล้างย้อนอัตโนมัติ' },
-    category: 'filtration', icon: 'RotateCw', hero: 'https://images.unsplash.com/photo-1726731782158-fcf6822b6ca4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1726731782158-fcf6822b6ca4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'filtration', icon: 'RotateCw', hero: '/media/sourced/photo-1726731782158-fcf6822b6ca4.jpg',
+    gallery: ['/media/sourced/photo-1726731782158-fcf6822b6ca4.jpg'],
     tagline: {
       en: 'Self-cleaning filters that backwash on differential pressure.',
       th: 'เครื่องกรองทำความสะอาดตัวเองที่ล้างย้อนตามค่าความดันต่าง',
@@ -556,8 +556,8 @@ export const solutions: Solution[] = [
   {
     slug: 'automatic-valve-less-gravity-filters',
     title: { en: 'Automatic Valve-less Gravity Filters', th: 'เครื่องกรองแรงโน้มถ่วงไร้วาล์ว' },
-    category: 'filtration', icon: 'Filter', hero: 'https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1674578745937-c73f81bdda07?auto=format&fit=crop&w=1200&q=75'],
+    category: 'filtration', icon: 'Filter', hero: '/media/sourced/photo-1674578745937-c73f81bdda07.jpg',
+    gallery: ['/media/sourced/photo-1674578745937-c73f81bdda07.jpg'],
     tagline: {
       en: 'Valve-less gravity filters for low-pressure, low-maintenance operation.',
       th: 'เครื่องกรองแบบแรงโน้มถ่วงไร้วาล์วสำหรับการทำงานแรงดันต่ำและบำรุงรักษาน้อย',
@@ -583,8 +583,8 @@ export const solutions: Solution[] = [
   {
     slug: 'side-stream-filters-for-cooling-towers',
     title: { en: 'Side-Stream Filters for Cooling Towers', th: 'เครื่องกรองไซด์สตรีมสำหรับหอทำความเย็น' },
-    category: 'filtration', icon: 'Droplet', hero: 'https://images.unsplash.com/photo-1630142895963-6996ae6b3a5b?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1630142895963-6996ae6b3a5b?auto=format&fit=crop&w=1200&q=75'],
+    category: 'filtration', icon: 'Droplet', hero: '/media/sourced/photo-1630142895963-6996ae6b3a5b.jpg',
+    gallery: ['/media/sourced/photo-1630142895963-6996ae6b3a5b.jpg'],
     tagline: {
       en: 'Side-stream filtration to lower TSS and extend tower efficiency.',
       th: 'การกรองไซด์สตรีมเพื่อลด TSS และยืดประสิทธิภาพของหอทำความเย็น',
@@ -609,8 +609,8 @@ export const solutions: Solution[] = [
   {
     slug: 'raw-water-filter-rwf',
     title: { en: 'Raw Water / Sea-water Filter (RWF)', th: 'เครื่องกรองน้ำดิบ/น้ำทะเล (RWF)' },
-    category: 'filtration', icon: 'Waves', hero: 'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'filtration', icon: 'Waves', hero: '/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg',
+    gallery: ['/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg'],
     tagline: {
       en: 'Premium / sea-water pre-filtration for desalination plants.',
       th: 'การกรองเบื้องต้นสำหรับโรงงานดีซาลิเนชันน้ำทะเลและน้ำกร่อย',
@@ -642,8 +642,8 @@ export const solutions: Solution[] = [
   {
     slug: 'fine-bubble-diffusers',
     title: { en: 'Fine Bubble Diffusers', th: 'หัวพ่นฟองละเอียด' },
-    category: 'diffusers', icon: 'CircleDot', hero: 'https://images.unsplash.com/photo-1788195785911-c5cc921484af?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1788195785911-c5cc921484af?auto=format&fit=crop&w=1200&q=75'],
+    category: 'diffusers', icon: 'CircleDot', hero: '/media/sourced/photo-1788195785911-c5cc921484af.jpg',
+    gallery: ['/media/sourced/photo-1788195785911-c5cc921484af.jpg'],
     tagline: {
       en: 'High-efficiency fine-bubble disc and tube diffusers for aeration basins.',
       th: 'หัวพ่นฟองละเอียดแบบจานและแบบท่อประสิทธิภาพสูงสำหรับบ่อเติมอากาศ',
@@ -672,8 +672,8 @@ export const solutions: Solution[] = [
   {
     slug: 'coarse-bubble-diffusers',
     title: { en: 'Coarse Bubble Diffusers', th: 'หัวพ่นฟองหยาบ' },
-    category: 'diffusers', icon: 'Circle', hero: 'https://images.unsplash.com/photo-1757870049839-63b9961457fa?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1757870049839-63b9961457fa?auto=format&fit=crop&w=1200&q=75'],
+    category: 'diffusers', icon: 'Circle', hero: '/media/sourced/photo-1757870049839-63b9961457fa.jpg',
+    gallery: ['/media/sourced/photo-1757870049839-63b9961457fa.jpg'],
     tagline: {
       en: 'Robust coarse-bubble diffusers for mixing and high-solids aeration.',
       th: 'หัวพ่นฟองหยาบทนทานสำหรับกวนผสมและเติมอากาศในน้ำที่มีของแข็งสูง',
@@ -702,8 +702,8 @@ export const solutions: Solution[] = [
   {
     slug: 'retrievable-diffused-aeration-plants',
     title: { en: 'Retrievable Diffused Aeration Plants', th: 'ระบบเติมอากาศแบบดึงขึ้นได้' },
-    category: 'diffusers', icon: 'Settings2', hero: 'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'diffusers', icon: 'Settings2', hero: '/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg',
+    gallery: ['/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg'],
     tagline: {
       en: 'Retrievable aeration grids that service without basin dewatering.',
       th: 'ระบบตะแกรงเติมอากาศแบบดึงขึ้นได้ บำรุงรักษาโดยไม่ต้องระบายน้ำออกจากบ่อ',
@@ -867,8 +867,8 @@ export const solutions: Solution[] = [
   {
     slug: 'screw-press',
     title: { en: 'Screw Press', th: 'เครื่องอัดสกรู' },
-    category: 'separation', icon: 'Cylinder', hero: 'https://images.unsplash.com/photo-1746887995547-9f4e56ba300a?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1746887995547-9f4e56ba300a?auto=format&fit=crop&w=1200&q=75'],
+    category: 'separation', icon: 'Cylinder', hero: '/media/sourced/photo-1746887995547-9f4e56ba300a.jpg',
+    gallery: ['/media/sourced/photo-1746887995547-9f4e56ba300a.jpg'],
     tagline: {
       en: 'Screw presses — low-energy sludge dewatering.',
       th: 'เครื่องอัดสกรู — ลดความชื้นสลัดจ์ด้วยพลังงานต่ำ',
@@ -894,8 +894,8 @@ export const solutions: Solution[] = [
   {
     slug: 'multi-screw-press',
     title: { en: 'Multi Screw Press', th: 'เครื่องอัดสกรูหลายแกน' },
-    category: 'separation', icon: 'Cylinder', hero: 'https://images.unsplash.com/photo-1696863033198-d7547080c2a0?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1696863033198-d7547080c2a0?auto=format&fit=crop&w=1200&q=75'],
+    category: 'separation', icon: 'Cylinder', hero: '/media/sourced/photo-1696863033198-d7547080c2a0.jpg',
+    gallery: ['/media/sourced/photo-1696863033198-d7547080c2a0.jpg'],
     tagline: {
       en: 'Multi-screw presses — higher cake solids at lower energy.',
       th: 'เครื่องอัดสกรูหลายแกน — เค้กแห้งกว่า พลังงานต่ำกว่า',
@@ -921,8 +921,8 @@ export const solutions: Solution[] = [
   {
     slug: 'oil-water-separator',
     title: { en: 'Oil-Water Separator (SOS)', th: 'เครื่องแยกน้ำมัน-น้ำ (SOS)' },
-    category: 'separation', icon: 'Waves', hero: 'https://images.unsplash.com/photo-1786532852011-443cba5dc9fe?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1786532852011-443cba5dc9fe?auto=format&fit=crop&w=1200&q=75'],
+    category: 'separation', icon: 'Waves', hero: '/media/sourced/photo-1786532852011-443cba5dc9fe.jpg',
+    gallery: ['/media/sourced/photo-1786532852011-443cba5dc9fe.jpg'],
     tagline: {
       en: 'Coalescing-cone oil-water separators.',
       th: 'เครื่องแยกน้ำมัน-น้ำด้วยกรวยรวมหยด',
@@ -950,8 +950,8 @@ export const solutions: Solution[] = [
   {
     slug: 'online-robotic-sludge-removal-systems',
     title: { en: 'Online Robotic Sludge Removal Systems', th: 'ระบบหุ่นยนต์กำจัดสลัดจ์ออนไลน์' },
-    category: 'sludge', icon: 'Bot', hero: 'https://images.unsplash.com/photo-1786532852011-443cba5dc9fe?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1786532852011-443cba5dc9fe?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Bot', hero: '/media/sourced/photo-1786532852011-443cba5dc9fe.jpg',
+    gallery: ['/media/sourced/photo-1786532852011-443cba5dc9fe.jpg'],
     /** Placeholder-grade: no real company/jobsite photography exists yet for this flagship service (confirmed on both legacy and new sites). Showing the real operating environment (refinery tanks) honestly rather than a misleading generic "robot" stock photo. Swap for real installation photos when available. */
     tagline: {
       en: 'Our own robots — removing sludge without shutting down your facility.',
@@ -978,8 +978,8 @@ export const solutions: Solution[] = [
   {
     slug: 'oily-sludge-lagoon-robotic-removal',
     title: { en: 'Oily Sludge Lagoon Robotic Removal', th: 'หุ่นยนต์กำจัดสลัดจ์น้ำมันในลากูน' },
-    category: 'sludge', icon: 'Droplets', hero: 'https://images.unsplash.com/photo-1777195148867-68a6f0e9aa8f?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1777195148867-68a6f0e9aa8f?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Droplets', hero: '/media/sourced/photo-1777195148867-68a6f0e9aa8f.jpg',
+    gallery: ['/media/sourced/photo-1777195148867-68a6f0e9aa8f.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Robotic removal of oily sludge from lagoons — no draining, no shutdown.',
@@ -1005,8 +1005,8 @@ export const solutions: Solution[] = [
   {
     slug: 'robotic-phosphoric-tank-sludge-removal',
     title: { en: 'Robotic Phosphoric Tank Sludge Removal', th: 'หุ่นยนต์กำจัดสลัดจ์ในถังกรดฟอสฟอริก' },
-    category: 'sludge', icon: 'FlaskConical', hero: 'https://images.unsplash.com/photo-1726731782158-fcf6822b6ca4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1726731782158-fcf6822b6ca4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'FlaskConical', hero: '/media/sourced/photo-1726731782158-fcf6822b6ca4.jpg',
+    gallery: ['/media/sourced/photo-1726731782158-fcf6822b6ca4.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Phosphoric-acid tank sludge removed robotically — corrosion-safe, no entry.',
@@ -1032,8 +1032,8 @@ export const solutions: Solution[] = [
   {
     slug: 'robotic-sludge-removal-in-cooling-tower-basins',
     title: { en: 'Robotic Sludge Removal in Cooling-Tower Basins', th: 'หุ่นยนต์กำจัดสลัดจ์ในบ่อหอทำความเย็น' },
-    category: 'sludge', icon: 'Fan', hero: 'https://images.unsplash.com/photo-1630142896875-d71a6ee6db03?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1630142896875-d71a6ee6db03?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Fan', hero: '/media/sourced/photo-1630142896875-d71a6ee6db03.jpg',
+    gallery: ['/media/sourced/photo-1630142896875-d71a6ee6db03.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Robotic cleaning of cooling-tower basins — with the tower online.',
@@ -1057,8 +1057,8 @@ export const solutions: Solution[] = [
   {
     slug: 'etp-stp-tanks-sludge-removal',
     title: { en: 'ETP / STP Tank Sludge Removal (TEKNOSUCTION)', th: 'หุ่นยนต์กำจัดสลัดจ์ในถัง ETP/STP (TEKNOSUCTION)' },
-    category: 'sludge', icon: 'Waves', hero: 'https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1533163238111-4a7ced54f2e4?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Waves', hero: '/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg',
+    gallery: ['/media/sourced/photo-1533163238111-4a7ced54f2e4.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Robotic sludge removal from ETP and STP tanks — without draining.',
@@ -1084,8 +1084,8 @@ export const solutions: Solution[] = [
   {
     slug: 'online-robotic-forebay-cleaning-in-power-plants',
     title: { en: 'Online Robotic Forebay Cleaning in Power Plants', th: 'หุ่นยนต์ทำความสะอาด Forebay ในโรงไฟฟ้า' },
-    category: 'sludge', icon: 'Factory', hero: 'https://images.unsplash.com/photo-1759384395680-c16405aee554?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1759384395680-c16405aee554?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Factory', hero: '/media/sourced/photo-1759384395680-c16405aee554.jpg',
+    gallery: ['/media/sourced/photo-1759384395680-c16405aee554.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Online robotic forebay cleaning — no plant shutdown.',
@@ -1111,8 +1111,8 @@ export const solutions: Solution[] = [
   {
     slug: 'crude-oil-tank-cleaning',
     title: { en: 'Crude Oil Tank Cleaning', th: 'หุ่นยนต์ทำความสะอาดถังน้ำมันดิบ' },
-    category: 'sludge', icon: 'Fuel', hero: 'https://images.unsplash.com/photo-1774861630878-4475bd0b5799?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1774861630878-4475bd0b5799?auto=format&fit=crop&w=1200&q=75'],
+    category: 'sludge', icon: 'Fuel', hero: '/media/sourced/photo-1774861630878-4475bd0b5799.jpg',
+    gallery: ['/media/sourced/photo-1774861630878-4475bd0b5799.jpg'],
     /** Placeholder-grade — see note on first sludge entry. */
     tagline: {
       en: 'Robotic crude-oil tank cleaning — recover 95 % of sediments with substantially shorter shutdown time.',
@@ -1144,8 +1144,8 @@ export const solutions: Solution[] = [
     slug: 'permanent-magnet-direct-drive-fan-conversion',
     title: { en: 'Permanent Magnet Direct-Drive Fan Conversion', th: 'มอเตอร์พัดลมแม่เหล็กถาวรขับตรง (PM Direct Drive)' },
     category: 'fans', icon: 'Fan',
-    hero: 'https://images.unsplash.com/photo-1760904730891-8a63cde68d3b?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1760904730891-8a63cde68d3b?auto=format&fit=crop&w=1200&q=75'],
+    hero: '/media/sourced/photo-1760904730891-8a63cde68d3b.jpg',
+    gallery: ['/media/sourced/photo-1760904730891-8a63cde68d3b.jpg'],
     tagline: {
       en: 'India-pioneered IE5 permanent-magnet direct-drive motors — retrofit onto existing gearbox or belt-drive cooling-tower fans for 50%+ energy savings.',
       th: 'มอเตอร์แม่เหล็กถาวรขับตรงมาตรฐาน IE5 — ติดตั้งทดแทนระบบเกียร์หรือสายพานเดิมของพัดลมหอทำความเย็น ประหยัดพลังงานกว่า 50%',
@@ -1208,8 +1208,8 @@ export const solutions: Solution[] = [
     slug: 'hybrid-carbon-composite-cooling-tower-fans',
     title: { en: 'Hybrid Carbon-Composite Cooling Tower Fans', th: 'พัดลมหอทำความเย็นคาร์บอนคอมโพสิตไฮบริด' },
     category: 'fans', icon: 'Wind',
-    hero: 'https://images.unsplash.com/photo-1761115435501-bebf019aba54?auto=format&fit=crop&w=1200&q=75',
-    gallery: ['https://images.unsplash.com/photo-1761115435501-bebf019aba54?auto=format&fit=crop&w=1200&q=75'],
+    hero: '/media/sourced/photo-1761115435501-bebf019aba54.jpg',
+    gallery: ['/media/sourced/photo-1761115435501-bebf019aba54.jpg'],
     tagline: {
       en: 'Aerospace-grade carbon-composite fan blades, tailor-made to your cooling tower — guaranteed lower energy consumption at the same airflow, or higher airflow at the same power.',
       th: 'ใบพัดคาร์บอนคอมโพสิตเกรดอากาศยาน ผลิตตามขนาดหอทำความเย็นของคุณ — รับประกันใช้พลังงานน้อยลงที่อัตราการไหลเท่าเดิม หรืออัตราการไหลสูงขึ้นที่พลังงานเท่าเดิม',
