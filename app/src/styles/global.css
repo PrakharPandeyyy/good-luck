@@ -145,10 +145,25 @@
     background: var(--surface-1); border: 1px solid var(--hairline);
   }
 
+  /* A LIGHT card. The 0 8px 24px rgba(0,0,0,0.5) shadow was another dark-theme
+     leftover, dropping a heavy black halo onto a white page. */
   .card-pricing-featured {
     @apply rounded-lg p-8;
     background: var(--surface-2); border: 1px solid var(--hairline-strong);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.5);
+  }
+
+  /* For cards sitting ON the navy band. Using .card-pricing-featured there
+     put white text on a #EDF3FA background, which rendered the four
+     robotic-sludge use-case cards effectively invisible. */
+  .card-on-dark {
+    @apply rounded-lg p-6;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.16);
+    transition: background-color .2s ease, border-color .2s ease;
+  }
+  .card-on-dark:hover {
+    background: rgba(255,255,255,0.11);
+    border-color: rgba(255,255,255,0.28);
   }
 
   .card-product {

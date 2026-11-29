@@ -23,11 +23,23 @@ const RASTER = /\.(jpe?g|png)$/i
 
 export default function Img({ src, fallbackSrc, onError, priority, ...rest }: Props) {
   const [failed, setFailed] = useState(false)
+  // Set when the WebP sibling turns out not to exist, so we retry as a plain
+  // <img>. This matters because <picture> does NOT fall back to <img> when a
+  // matching <source> fails to load — a missing .webp renders as a broken
+  // image, not as the original JPEG. 36 files on this site were in exactly
+  // that state. The sibling is generated for every raster now, but relying on
+  // that convention alone would break silently the next time someone adds an
+  // image without running the conversion.
+  const [noWebp, setNoWebp] = useState(false)
 
   const resolved = failed && fallbackSrc ? fallbackSrc : src
-  const webp = RASTER.test(resolved) ? resolved.replace(RASTER, '.webp') : null
+  const webp = !noWebp && RASTER.test(resolved) ? resolved.replace(RASTER, '.webp') : null
 
   const handleError: React.ReactEventHandler<HTMLImageElement> = (event) => {
+    if (webp) {
+      setNoWebp(true)     // retry the original format before giving up
+      return
+    }
     if (fallbackSrc && !failed) {
       setFailed(true)
       return
@@ -39,10 +51,10 @@ export default function Img({ src, fallbackSrc, onError, priority, ...rest }: Pr
   // React 19), so emit the lowercase DOM attribute instead.
   const priorityAttr = priority ? { fetchpriority: priority } : {}
 
-  // `key` forces the <picture> to re-evaluate its <source> when we swap to the
-  // fallback — otherwise the browser keeps the already-resolved WebP source.
+  // `key` forces the <picture> to re-evaluate its sources when we swap to the
+  // fallback or drop WebP — otherwise the browser keeps the resolved source.
   return (
-    <picture key={resolved}>
+    <picture key={`${resolved}|${webp ?? 'nowebp'}`}>
       {webp && <source srcSet={webp} type="image/webp" />}
       <img src={resolved} onError={handleError} {...priorityAttr} {...rest} />
     </picture>

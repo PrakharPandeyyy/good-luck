@@ -286,7 +286,7 @@ export default function HomePage() {
               { name: { en: 'Power plants',   th: 'โรงไฟฟ้า' },       desc: { en: 'Cooling-tower basins',       th: 'บ่อหอทำน้ำเย็น' } },
               { name: { en: 'ETP / STP',      th: 'ระบบบำบัดน้ำเสีย' }, desc: { en: 'Tank sludge without drain',  th: 'ตะกอนถังโดยไม่ต้องระบาย' } },
             ].map((useCase) => (
-              <div key={useCase.name.en} className="card-pricing-featured rounded-2xl">
+              <div key={useCase.name.en} className="card-on-dark">
                 <p className="text-micro uppercase tracking-widest text-primary-on-dark">{useCase.name[locale]}</p>
                 <p className="mt-3 text-body-sm font-medium text-white">{useCase.desc[locale]}</p>
               </div>

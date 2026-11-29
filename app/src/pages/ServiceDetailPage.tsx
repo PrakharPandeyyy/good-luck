@@ -201,8 +201,11 @@ export default function ServiceDetailPage() {
           {/* Sidebar CTA + applications */}
           <aside className="space-y-4 lg:sticky lg:top-24 self-start">
             <div className="card-pricing-featured rounded-2xl">
-              <p className="text-micro uppercase tracking-widest text-primary-on-dark">
-                {t('quote.title')}
+              {/* was text-primary-on-dark (#7FB0EA), a light blue meant for the
+                  navy band, sitting on a #EDF3FA card — barely legible. And the
+                  eyebrow repeated the heading verbatim. */}
+              <p className="text-micro uppercase tracking-widest text-primary">
+                {locale === 'th' ? 'ขั้นตอนถัดไป' : 'Next step'}
               </p>
               <h3 className="mt-2 text-display-md text-ink text-balance">
                 {t('quote.title')}
