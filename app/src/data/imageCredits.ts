@@ -12,6 +12,8 @@ export interface ImageCredit {
   photographer: string
   photographerUrl: string
   photoUrl: string
+  /** How the image was found, where photographer metadata is unavailable. */
+  note?: string
 }
 
 export const imageCredits: ImageCredit[] = [
@@ -140,5 +142,21 @@ export const imageCredits: ImageCredit[] = [
     "photographer": "",
     "photographerUrl": "",
     "photoUrl": ""
+  },
+  {
+    "file": "/media/sourced/plant-clarifiers.jpg",
+    "id": "",
+    "photographer": "",
+    "photographerUrl": "",
+    "photoUrl": "",
+    "note": "Unsplash search: water treatment plant aerial - circular clarifiers with rotating bridges"
+  },
+  {
+    "file": "/media/sourced/lab-analytical.jpg",
+    "id": "",
+    "photographer": "",
+    "photographerUrl": "",
+    "photoUrl": "",
+    "note": "Unsplash search: industrial laboratory technician - analytical bench with glassware"
   }
 ]

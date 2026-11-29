@@ -6,6 +6,7 @@ import SEO from '@/components/SEO'
 import Img from '@/components/Img'
 import ProcessFlow from '@/components/ProcessFlow'
 import ModelTable from '@/components/ModelTable'
+import ResultsChart from '@/components/ResultsChart'
 import { useLanguage } from '@/i18n/LanguageContext'
 import {
   ALL_CATEGORIES, getSolutionBySlug, getSolutionsByCategory, CATEGORY_LABELS, type Solution,
@@ -230,6 +231,21 @@ export default function ServiceDetailPage() {
           </aside>
         </div>
       </section>
+
+      {/* Measured partner results, where they exist */}
+      {solution.referenceResults && solution.referenceResults.cases.length > 0 && (
+        <section className="bg-canvas section-y">
+          <div className="container-mx">
+            <div className="mb-8 max-w-2xl">
+              <p className="eyebrow mb-3">{locale === 'th' ? 'ผลที่วัดได้' : 'Measured results'}</p>
+              <h2 className="text-display-md text-ink sm:text-display-lg">
+                {locale === 'th' ? 'ประหยัดพลังงานที่วัดได้จริง' : 'Measured energy savings'}
+              </h2>
+            </div>
+            <ResultsChart results={solution.referenceResults} className="max-w-4xl" />
+          </div>
+        </section>
+      )}
 
       {/* Model range — only where a real range exists */}
       {solution.models && solution.models.length > 0 && (
