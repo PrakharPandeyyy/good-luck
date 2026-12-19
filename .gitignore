@@ -22,3 +22,6 @@ media-source/
 # Env
 .env
 .env.local
+
+# Unrelated project that happens to sit in this folder — not part of the website
+market_intel/
