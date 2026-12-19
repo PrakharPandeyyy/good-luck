@@ -20,6 +20,18 @@
  *   ENQUIRY_FROM     a verified sender on the domain, e.g. website@goodluck-wic.com
  */
 
+/**
+ * Edge runtime, declared explicitly.
+ *
+ * This handler uses the Web-standard (Request) => Response signature. Vercel's
+ * default Node.js runtime expects Express-style (req, res) instead, so without
+ * this the function deploys and then fails at request time. Edge is also the
+ * right fit here: the work is one outbound fetch, it starts cold in
+ * milliseconds, and the same signature runs unchanged on Cloudflare Workers
+ * and Netlify Edge if the host ever changes.
+ */
+export const config = { runtime: 'edge' }
+
 type Json = Record<string, unknown>
 
 const MAX_FIELD = 5000
