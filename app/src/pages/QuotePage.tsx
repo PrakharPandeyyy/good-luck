@@ -1,10 +1,11 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
-import { Send, CheckCircle2 } from 'lucide-react'
+import { Send, CheckCircle2, AlertTriangle } from 'lucide-react'
 import SEO from '@/components/SEO'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { site } from '@/data/site'
+import { submitForm } from '@/lib/submitForm'
 import { ALL_CATEGORIES, CATEGORY_LABELS, type Solution } from '@/data/services'
 import { site as siteData } from '@/data/site'
 
@@ -26,6 +27,7 @@ type FormData = z.infer<typeof schema>
 export default function QuotePage() {
   const { t, locale } = useLanguage()
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
   const {
     register,
     handleSubmit,
@@ -36,23 +38,15 @@ export default function QuotePage() {
   const onSubmit = async (data: FormData) => {
     const parsed = schema.safeParse(data)
     if (!parsed.success) return
-    try {
-      if (site.formEndpoint.includes('REPLACE_ME')) {
-        await new Promise((r) => setTimeout(r, 400))
-        setSent(true)
-        reset()
-        return
-      }
-      await fetch(site.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...parsed.data, kind: 'quote', locale }),
-      })
+    setFailed(false)
+    const result = await submitForm({ ...parsed.data, kind: 'quote', locale })
+    if (result.ok) {
       setSent(true)
       reset()
-    } catch {
-      setSent(true)
-      reset()
+    } else {
+      // A quote request that silently evaporates is a lost sale the business
+      // never learns about. Surface it and offer a direct route instead.
+      setFailed(true)
     }
   }
 
@@ -72,6 +66,33 @@ export default function QuotePage() {
 
       <section className="section-y">
         <div className="container-mx max-w-3xl">
+          {failed && (
+            <div className="mb-6 rounded-md border border-danger/30 bg-danger/10 p-5">
+              <div className="flex items-start gap-3">
+                <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+                <div>
+                  <p className="text-body font-medium text-ink">
+                    {locale === 'th' ? 'ส่งคำขอไม่สำเร็จ' : 'We could not send your request.'}
+                  </p>
+                  <p className="mt-1 text-body-sm text-ink-muted">
+                    {locale === 'th'
+                      ? 'กรุณาติดต่อเราโดยตรง เราตอบกลับทุกช่องทาง'
+                      : 'Please reach us directly \u2014 we answer either route.'}
+                  </p>
+                  <p className="mt-3 text-body-sm">
+                    <a href={site.contact.phones[0].href} className="link-on-light font-medium">
+                      {site.contact.phones[0].label}
+                    </a>
+                    <span className="text-ink-subtle"> \u00b7 </span>
+                    <a href={`mailto:${site.contact.emails.sales}`} className="link-on-light font-medium">
+                      {site.contact.emails.sales}
+                    </a>
+                  </p>
+                </div>
+              </div>
+            </div>
+          )}
+
           {sent ? (
             <div className="card-pricing-featured">
               <CheckCircle2 className="h-6 w-6 text-success" />

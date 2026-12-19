@@ -2,10 +2,11 @@ import { useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
-import { MapPin, Phone, Mail, Clock, Send, CheckCircle2 } from 'lucide-react'
+import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertTriangle } from 'lucide-react'
 import SEO from '@/components/SEO'
 import { useLanguage } from '@/i18n/LanguageContext'
 import { site } from '@/data/site'
+import { submitForm } from '@/lib/submitForm'
 
 const schema = z.object({
   name: z.string().min(2, 'Please enter your name'),
@@ -19,6 +20,7 @@ type FormData = z.infer<typeof schema>
 export default function ContactPage() {
   const { t, locale: curLocale } = useLanguage()
   const [sent, setSent] = useState(false)
+  const [failed, setFailed] = useState(false)
   const {
     register,
     handleSubmit,
@@ -29,23 +31,15 @@ export default function ContactPage() {
   const onSubmit = async (data: FormData) => {
     const parsed = schema.safeParse(data)
     if (!parsed.success) return
-    try {
-      if (site.formEndpoint.includes('REPLACE_ME')) {
-        await new Promise((r) => setTimeout(r, 400))
-        setSent(true)
-        reset()
-        return
-      }
-      await fetch(site.formEndpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify({ ...parsed.data, locale: curLocale }),
-      })
+    setFailed(false)
+    const result = await submitForm({ ...parsed.data, locale: curLocale })
+    if (result.ok) {
       setSent(true)
       reset()
-    } catch {
-      setSent(true)
-      reset()
+    } else {
+      // Never pretend. An enquiry the customer believes was sent, but which
+      // reached nobody, is far worse than one they can see failed and retry.
+      setFailed(true)
     }
   }
 
@@ -107,6 +101,33 @@ export default function ContactPage() {
             <div className="card-feature-light">
               <h2 className="text-display-md text-inverse-ink">{t('contact.form.title')}</h2>
               <p className="mt-2 text-body text-ink-muted">{t('contact.subtitle')}</p>
+
+              {failed && (
+                <div className="mt-6 rounded-md border border-danger/30 bg-danger/10 p-5">
+                  <div className="flex items-start gap-3">
+                    <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-danger" />
+                    <div>
+                      <p className="text-body font-medium text-inverse-ink">
+                        {curLocale === 'th' ? 'ส่งข้อความไม่สำเร็จ' : 'We could not send your message.'}
+                      </p>
+                      <p className="mt-1 text-body-sm text-ink-muted">
+                        {curLocale === 'th'
+                          ? 'กรุณาติดต่อเราโดยตรง เราตอบกลับทุกช่องทาง'
+                          : 'Please reach us directly — we answer either route.'}
+                      </p>
+                      <p className="mt-3 text-body-sm">
+                        <a href={site.contact.phones[0].href} className="link-on-light font-medium">
+                          {site.contact.phones[0].label}
+                        </a>
+                        <span className="text-ink-subtle"> · </span>
+                        <a href={`mailto:${site.contact.emails.sales}`} className="link-on-light font-medium">
+                          {site.contact.emails.sales}
+                        </a>
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
 
               {sent ? (
                 <div className="mt-8 rounded-md bg-success/10 border border-success/30 p-6 flex items-start gap-3">
