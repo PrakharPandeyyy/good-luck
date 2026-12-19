@@ -23,17 +23,11 @@ export type SubmitResult =
  * a fallback route, whenever this returns ok: false.
  */
 export async function submitForm(payload: Record<string, unknown>): Promise<SubmitResult> {
-  const endpoint = site.formEndpoint
-
-  if (!endpoint || endpoint.includes('REPLACE_ME')) {
-    // Loud in the console, and a real error in the UI, rather than a success
-    // panel over a form that goes nowhere.
-    console.error(
-      '[submitForm] site.formEndpoint is still the placeholder. ' +
-      'Enquiries are NOT being delivered. Set it in src/data/site.ts.',
-    )
-    return { ok: false, reason: 'unconfigured' }
-  }
+  // Default to our own serverless endpoint, which emails the sales inbox.
+  // site.formEndpoint remains an override for a hosted form service.
+  const configured = site.formEndpoint
+  const endpoint =
+    configured && !configured.includes('REPLACE_ME') ? configured : '/api/enquiry'
 
   try {
     const res = await fetch(endpoint, {

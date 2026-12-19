@@ -13,6 +13,7 @@ const schema = z.object({
   email: z.string().email('Please enter a valid email'),
   phone: z.string().optional(),
   message: z.string().min(10, 'Tell us a bit more about your challenge'),
+  company_website: z.string().optional(), // honeypot
 })
 
 type FormData = z.infer<typeof schema>
@@ -140,6 +141,14 @@ export default function ContactPage() {
                   onSubmit={handleSubmit(onSubmit)}
                   noValidate
                 >
+                  {/* Honeypot. Hidden from people and from screen readers, so
+                      only a bot fills it; the API silently discards those. */}
+                  <div aria-hidden="true" className="absolute left-[-9999px] h-0 w-0 overflow-hidden">
+                    <label htmlFor="company_website">Do not fill this in</label>
+                    <input id="company_website" type="text" tabIndex={-1} autoComplete="off"
+                      {...register('company_website')} />
+                  </div>
+
                   <div>
                     <label className="block text-caption text-ink-muted mb-1" htmlFor="name">
                       {t('contact.form.name')}

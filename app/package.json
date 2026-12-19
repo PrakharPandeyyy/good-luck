@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "lint": "tsc -b",
     "build:raw": "tsc -b && vite build",
-    "htaccess": "python3 scripts/gen-htaccess.py"
+    "htaccess": "python3 scripts/gen-htaccess.py",
+    "deploy:config": "python3 scripts/gen-deploy-config.py"
   },
   "dependencies": {
     "framer-motion": "^11.5.4",

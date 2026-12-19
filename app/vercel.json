@@ -1,0 +1,250 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "framework": "vite",
+  "redirects": [
+    {
+      "source": "/index.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us.php",
+      "destination": "/about",
+      "permanent": true
+    },
+    {
+      "source": "/contact.php",
+      "destination": "/contact",
+      "permanent": true
+    },
+    {
+      "source": "/services.php",
+      "destination": "/services",
+      "permanent": true
+    },
+    {
+      "source": "/industrial-chemical.php",
+      "destination": "/products/industrial-chemicals",
+      "permanent": true
+    },
+    {
+      "source": "/footer.php",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/activated-carbon-filtter.php",
+      "destination": "/solutions/plants/activated-carbon-filter",
+      "permanent": true
+    },
+    {
+      "source": "/automatic-backwash-filters.php",
+      "destination": "/solutions/filtration/automatic-backwash-filters",
+      "permanent": true
+    },
+    {
+      "source": "/automatic-valve-less-gravity-filters.php",
+      "destination": "/solutions/filtration/automatic-valve-less-gravity-filters",
+      "permanent": true
+    },
+    {
+      "source": "/boiler-water-treatment-chemical.php",
+      "destination": "/solutions/chemicals/boiler-water-treatment-chemical",
+      "permanent": true
+    },
+    {
+      "source": "/coarse-bubble-diffusers.php",
+      "destination": "/solutions/diffusers/coarse-bubble-diffusers",
+      "permanent": true
+    },
+    {
+      "source": "/cooling-water-treatment-chemical.php",
+      "destination": "/solutions/chemicals/cooling-water-treatment-chemical",
+      "permanent": true
+    },
+    {
+      "source": "/crude-oil-tank-cleaning.php",
+      "destination": "/solutions/sludge/crude-oil-tank-cleaning",
+      "permanent": true
+    },
+    {
+      "source": "/decanter-centrifuges.php",
+      "destination": "/solutions/separation/decanter-centrifuges",
+      "permanent": true
+    },
+    {
+      "source": "/demineralization-plant.php",
+      "destination": "/solutions/plants/demineralization-plant",
+      "permanent": true
+    },
+    {
+      "source": "/dual-media-filter.php",
+      "destination": "/solutions/plants/dual-media-filter",
+      "permanent": true
+    },
+    {
+      "source": "/efflulent-treatment-plant.php",
+      "destination": "/solutions/plants/effluent-treatment-plant",
+      "permanent": true
+    },
+    {
+      "source": "/etp-stp-tanks-sludge-removal.php",
+      "destination": "/solutions/sludge/etp-stp-tanks-sludge-removal",
+      "permanent": true
+    },
+    {
+      "source": "/fine-bubble-diffusers.php",
+      "destination": "/solutions/diffusers/fine-bubble-diffusers",
+      "permanent": true
+    },
+    {
+      "source": "/ion-exchange-resin.php",
+      "destination": "/solutions/chemicals/ion-exchange-resin",
+      "permanent": true
+    },
+    {
+      "source": "/multi-screw-press.php",
+      "destination": "/solutions/separation/multi-screw-press",
+      "permanent": true
+    },
+    {
+      "source": "/oil-water-separator.php",
+      "destination": "/solutions/separation/oil-water-separator",
+      "permanent": true
+    },
+    {
+      "source": "/oily-sludge-lagoon-robotic-sludge-removal-separation.php",
+      "destination": "/solutions/sludge/oily-sludge-lagoon-robotic-removal",
+      "permanent": true
+    },
+    {
+      "source": "/online-robotic-forebay-cleaning-in-power-plants.php",
+      "destination": "/solutions/sludge/online-robotic-forebay-cleaning-in-power-plants",
+      "permanent": true
+    },
+    {
+      "source": "/online-robotic-sludge-removal-systems.php",
+      "destination": "/solutions/sludge/online-robotic-sludge-removal-systems",
+      "permanent": true
+    },
+    {
+      "source": "/raw-water-filter-rwf-sea-water-filters-for-de-salinization-plants.php",
+      "destination": "/solutions/filtration/raw-water-filter-rwf",
+      "permanent": true
+    },
+    {
+      "source": "/retrievable-diffused-aeration-plants.php",
+      "destination": "/solutions/diffusers/retrievable-diffused-aeration-plants",
+      "permanent": true
+    },
+    {
+      "source": "/reverse-osmers-water-treatment-chemical.php",
+      "destination": "/solutions/chemicals/ro-membrane-treatment-chemical",
+      "permanent": true
+    },
+    {
+      "source": "/ro-plant.php",
+      "destination": "/solutions/plants/ro-plant",
+      "permanent": true
+    },
+    {
+      "source": "/robotic-phosphoric-tank-sludge-removal-dewatering.php",
+      "destination": "/solutions/sludge/robotic-phosphoric-tank-sludge-removal",
+      "permanent": true
+    },
+    {
+      "source": "/robotic-sludge-removal-in-cooling-tower-basins.php",
+      "destination": "/solutions/sludge/robotic-sludge-removal-in-cooling-tower-basins",
+      "permanent": true
+    },
+    {
+      "source": "/sand-filter.php",
+      "destination": "/solutions/plants/sand-filter",
+      "permanent": true
+    },
+    {
+      "source": "/screw-press.php",
+      "destination": "/solutions/separation/screw-press",
+      "permanent": true
+    },
+    {
+      "source": "/side-stream-filters-for-cooling-towers.php",
+      "destination": "/solutions/filtration/side-stream-filters-for-cooling-towers",
+      "permanent": true
+    },
+    {
+      "source": "/softener-resin.php",
+      "destination": "/solutions/plants/softener-resin",
+      "permanent": true
+    },
+    {
+      "source": "/sweage-treatment-plant.php",
+      "destination": "/solutions/plants/sewage-treatment-plant",
+      "permanent": true
+    },
+    {
+      "source": "/waste-water-treatment-chemical.php",
+      "destination": "/solutions/chemicals/waste-water-treatment-chemical",
+      "permanent": true
+    },
+    {
+      "source": "/zero-liquid-discharge.php",
+      "destination": "/solutions/plants/zero-liquid-discharge",
+      "permanent": true
+    },
+    {
+      "source": "/:path*.php",
+      "destination": "/",
+      "permanent": true
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/).*)",
+      "destination": "/index.html"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=31536000, immutable"
+        }
+      ]
+    },
+    {
+      "source": "/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "X-Frame-Options",
+          "value": "SAMEORIGIN"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        },
+        {
+          "key": "Permissions-Policy",
+          "value": "geolocation=(), microphone=(), camera=()"
+        }
+      ]
+    }
+  ]
+}
