@@ -71,21 +71,27 @@ DirectoryIndex index.html
   RewriteCond %{{HTTP_HOST}} ^goodluck-wic\\.com$ [NC]
   RewriteRule ^(.*)$ https://www.goodluck-wic.com/$1 [R=301,L]
 
-  # --- 2. Legacy PHP URLs ---------------------------------------------------
+  # --- 2. The enquiry endpoint ----------------------------------------------
+  # Must be matched BEFORE the legacy .php sweep below, which would otherwise
+  # 301 our own API away and silently break every form submission.
+  RewriteRule ^api/enquiry(\\.php)?$ /api/enquiry.php [L]
+
+  # --- 3. Legacy PHP URLs ---------------------------------------------------
   # MUST precede the SPA fallback below.
 {manual}
 
 {redirects}
 
-  # Any other .php request is gone for good.
+  # Any other .php request is gone for good — except our own API.
+  RewriteCond %{{REQUEST_URI}} !^/api/
   RewriteRule ^.*\\.php$ / [R=301,L]
 
-  # --- 3. Serve real files untouched ----------------------------------------
+  # --- 4. Serve real files untouched ----------------------------------------
   RewriteCond %{{REQUEST_FILENAME}} -f [OR]
   RewriteCond %{{REQUEST_FILENAME}} -d
   RewriteRule ^ - [L]
 
-  # --- 4. SPA fallback ------------------------------------------------------
+  # --- 5. SPA fallback ------------------------------------------------------
   # React Router owns every remaining path.
   RewriteRule ^ index.html [L]
 </IfModule>

@@ -25,3 +25,6 @@ media-source/
 
 # Unrelated project that happens to sit in this folder — not part of the website
 market_intel/
+
+# Local secrets for PHP hosts without env vars
+app/public/api/config.php
