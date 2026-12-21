@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useForm } from 'react-hook-form'
+import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { motion } from 'framer-motion'
 import { MapPin, Phone, Mail, Clock, Send, CheckCircle2, AlertTriangle } from 'lucide-react'
@@ -27,11 +28,19 @@ export default function ContactPage() {
     handleSubmit,
     formState: { errors, isSubmitting },
     reset,
-  } = useForm<FormData>()
+  } = useForm<FormData>({ resolver: zodResolver(schema) })
 
   const onSubmit = async (data: FormData) => {
+    // With zodResolver wired, handleSubmit only calls this once the schema
+    // passes, so this is belt-and-braces. It used to be the ONLY validation,
+    // and returning silently here made the submit button appear dead whenever
+    // input satisfied the loose field rules but failed the stricter schema.
     const parsed = schema.safeParse(data)
-    if (!parsed.success) return
+    if (!parsed.success) {
+      console.error('[form] schema rejected submission', parsed.error.issues)
+      setFailed(true)
+      return
+    }
     setFailed(false)
     const result = await submitForm({ ...parsed.data, locale: curLocale })
     if (result.ok) {

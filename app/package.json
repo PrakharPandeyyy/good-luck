@@ -13,6 +13,7 @@
     "deploy:config": "python3 scripts/gen-deploy-config.py"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.24",
     "framer-motion": "^11.5.4",
     "lucide-react": "^0.453.0",
     "react": "^18.3.1",
