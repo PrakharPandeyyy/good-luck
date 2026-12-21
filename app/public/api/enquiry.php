@@ -13,8 +13,12 @@
  * key never enters the repository:
  *   RESEND_API_KEY, ENQUIRY_TO, ENQUIRY_FROM
  *
- * On Hostinger set these in hPanel. If the plan does not expose env vars,
- * create api/config.php (which .gitignore excludes) containing:
+ * On Hostinger shared hosting there is NO env-var setting: hPanel's
+ * environment-variables feature is documented for Node.js apps only, and
+ * direct php.ini access is disabled on Web and Cloud plans. So on Hostinger
+ * the config file below is the primary method, not a fallback.
+ *
+ * Create api/config.php (which .gitignore excludes) containing:
  *   <?php
  *   putenv('RESEND_API_KEY=re_...');
  *   putenv('ENQUIRY_TO=sales@goodluck-wic.com');
